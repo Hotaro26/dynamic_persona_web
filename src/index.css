@@ -1,41 +1,49 @@
 :root {
-  /* Colors - Light Mode (Technical Paper) */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --bg-tertiary: #f1f3f5;
+  /* Colors - Light Mode (Architectural Technical Paper) */
+  --bg-primary: #fcfcfd;
+  --bg-secondary: #f4f5f8;
+  --bg-tertiary: #ebedf2;
   
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --text-muted: #868e96;
+  --text-primary: #121316;
+  --text-secondary: #484c56;
+  --text-muted: #888e9b;
   
-  --border-subtle: #e9ecef;
-  --border-strong: #dee2e6;
+  --border-subtle: rgba(18, 19, 22, 0.08);
+  --border-strong: rgba(18, 19, 22, 0.16);
+  --inner-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
+  --outer-glow: 0 12px 32px -4px rgba(0, 0, 0, 0.04);
   
-  --accent: #495057; /* Default Grey */
-  --accent-muted: rgba(73, 80, 87, 0.1);
+  --accent: #373b44; /* Architectural Slate */
+  --accent-muted: rgba(55, 59, 68, 0.08);
   
-  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --sans: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --grid-unit: 8px;
   --container-max: 1200px;
 }
 
 [data-theme='dark'] {
-  /* Colors - Dark Mode (Deep Technical) */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #141414;
-  --bg-tertiary: #1c1c1c;
+  /* Colors - Dark Mode (Deep OLED Machinist) */
+  --bg-primary: #070709;
+  --bg-secondary: #0f1015;
+  --bg-tertiary: #161820;
   
-  --text-primary: #f8f9fa;
-  --text-secondary: #adb5bd;
-  --text-muted: #495057;
+  --text-primary: #f5f6f8;
+  --text-secondary: #a2a8b5;
+  --text-muted: #565c69;
   
-  --border-subtle: #252525;
-  --border-strong: #333333;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --inner-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+  --outer-glow: 0 20px 48px -8px rgba(0, 0, 0, 0.6);
   
-  --accent: #adb5bd; /* Neutral Light Grey */
-  --accent-muted: rgba(173, 181, 189, 0.15);
+  --accent: #c4c8d4; /* Luminous Titanium */
+  --accent-muted: rgba(196, 200, 212, 0.12);
 }
 
 * {
@@ -53,7 +61,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
 #root {
@@ -65,33 +73,116 @@ body {
 .technical-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: var(--grid-unit);
+  gap: calc(var(--grid-unit) * 2);
   max-width: var(--container-max);
   margin: 0 auto;
   width: 100%;
-  padding: calc(var(--grid-unit) * 4);
+  padding: calc(var(--grid-unit) * 6) calc(var(--grid-unit) * 4);
 }
 
 h1, h2, h3, h4 {
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
 }
 
 .mono {
   font-family: var(--mono);
   font-size: 0.9em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+
+/* Double-Bezel Hardware Enclosure Architecture */
+.double-bezel-shell {
+  background: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  padding: 4px;
+  border-radius: 24px;
+  box-shadow: var(--outer-glow);
+  transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.double-bezel-core {
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  box-shadow: var(--inner-highlight);
+  border: 1px solid var(--border-subtle);
+  height: 100%;
+  width: 100%;
+  transition: background-color 0.2s var(--ease-out);
+}
+
+/* Eyebrow badge */
+.eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: var(--accent-muted);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+}
+
+/* Button-in-Button Trailing Icon Pill */
+.btn-nested-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 22px;
+  border-radius: 100px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--inner-highlight), 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+}
+
+.btn-nested-pill:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--accent);
+}
+
+.btn-nested-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-nested-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  color: var(--accent);
+  transition: transform 0.18s var(--ease-out);
+}
+
+.btn-nested-pill:hover .btn-nested-icon {
+  transform: translate(2px, -2px);
 }
 
 .border-box {
   border: 1px solid var(--border-subtle);
-  padding: calc(var(--grid-unit) * 2);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: calc(var(--grid-unit) * 2.5);
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  box-shadow: var(--inner-highlight);
+  transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
 
 .hover-text-accent {
-  transition: color 0.2s ease;
+  transition: color 0.18s var(--ease-out);
 }
 
 .hover-text-accent:hover {
@@ -101,7 +192,7 @@ h1, h2, h3, h4 {
 .technical-link {
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s ease;
+  transition: color 0.18s var(--ease-out), transform 0.18s var(--ease-out);
 }
 
 .technical-link:hover {
@@ -116,7 +207,12 @@ button {
   color: var(--text-primary);
   font-family: var(--mono);
   padding: calc(var(--grid-unit)) calc(var(--grid-unit) * 2);
-  transition: all 0.2s ease;
+  border-radius: 8px;
+  transition: transform 0.16s var(--ease-out), background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+
+button:active {
+  transform: scale(0.97);
 }
 
 button:hover {

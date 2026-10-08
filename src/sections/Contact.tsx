@@ -54,31 +54,32 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
   };
 
   return (
-    <section id="contact" className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '64px' }}>
-      <div style={{ gridColumn: '1 / span 12', marginBottom: '32px' }}>
-        <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 05: CONTACT_PROTOCOL ]</h2>
+    <section id="contact" className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '96px', paddingTop: '64px' }}>
+      <div style={{ gridColumn: '1 / span 12', marginBottom: '24px' }}>
+        <span className="eyebrow-badge mono">05 // INITIATE TRANSMISSION</span>
       </div>
 
       <div className="grid-span-12 tablet-span-12">
         <motion.div 
-          className="contact-card-container"
-          initial={{ opacity: 0, y: 20 }}
+          className="double-bezel-shell contact-card-container"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
           viewport={{ once: true }}
           style={{
             position: 'relative',
-            borderRadius: '24px',
-            border: '1px solid var(--border-strong)',
-            background: 'color-mix(in srgb, var(--bg-secondary) 40%, transparent)',
-            backdropFilter: 'blur(20px)',
-            padding: '60px 32px 96px 32px',
+            borderRadius: '32px',
+          }}
+        >
+          <div className="double-bezel-core" style={{
+            position: 'relative',
+            borderRadius: '28px',
+            padding: '56px 32px 84px 32px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            boxShadow: '0 20px 40px rgba(0, 0, 0, 0.05)',
-          }}
-        >
+            overflow: 'hidden'
+          }}>
           {/* Subtle gradient orb for premium feel */}
           <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 'inherit', pointerEvents: 'none' }}>
             <div style={{
@@ -106,158 +107,158 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
             zIndex: 1,
             width: '100%'
           }}>
-            <div className="contact-image-wrapper" style={{ flex: '1 1 320px', minWidth: '300px', display: 'flex', justifyContent: 'center', position: 'relative' }}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`dialog-${currentThoughtIndex}`}
-                  initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 200, delay: 0.8 }}
-                  className="mono contact-dialog-box"
-                  style={{
-                    position: 'absolute',
-                    background: 'var(--bg-secondary)',
-                    color: 'var(--text-primary)',
-                    padding: '12px 16px',
-                    borderRadius: '24px 24px 0px 24px',
-                    border: '1px solid var(--border-subtle)',
-                    borderRight: '3px solid var(--accent)',
-                    fontSize: '10px',
-                    fontStyle: 'italic',
-                    lineHeight: 1.5,
-                    maxWidth: '160px',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
-                    zIndex: 10,
-                    pointerEvents: 'none'
-                  }}
-                >
-                  {THOUGHTS[currentThoughtIndex]}
-                </motion.div>
-              </AnimatePresence>
-              <AnimatePresence mode="wait">
-                <motion.img 
-                  key={currentImageIndex}
-                  src={STICKERS[currentImageIndex]} 
-                  alt="Contact" 
-                  initial={{ filter: 'grayscale(100%)', opacity: 0, scale: 0.9 }}
-                  animate={{ filter: 'grayscale(100%)', opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  style={{ width: '100%', maxWidth: '320px', objectFit: 'contain', cursor: 'default' }}
-                  transition={{ type: 'spring', stiffness: 300, filter: { duration: 0.3 } }}
-                />
-              </AnimatePresence>
+            <div className="contact-image-wrapper" style={{ flex: '1 1 440px', minWidth: '300px', display: 'flex', justifyContent: 'center', position: 'relative' }}>
+              <div className="contact-character-layout">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`dialog-${currentThoughtIndex}`}
+                    initial={{ opacity: 0, x: -8, scale: 0.95 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, x: -8, scale: 0.95 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 22, delay: 0.2 }}
+                    className="mono contact-dialog-box"
+                  >
+                    {THOUGHTS[currentThoughtIndex]}
+                  </motion.div>
+                </AnimatePresence>
+                <div className="contact-sticker-frame">
+                  <AnimatePresence mode="wait">
+                    <motion.img 
+                      key={currentImageIndex}
+                      src={STICKERS[currentImageIndex]} 
+                      alt="Contact" 
+                      initial={{ filter: 'grayscale(100%)', opacity: 0, scale: 0.95 }}
+                      animate={{ filter: 'grayscale(100%)', opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      style={{ width: '100%', maxWidth: '290px', objectFit: 'contain', cursor: 'default' }}
+                      transition={{ type: 'spring', stiffness: 300, filter: { duration: 0.3 } }}
+                    />
+                  </AnimatePresence>
+                </div>
+              </div>
             </div>
 
             <div style={{ flex: '2 1 400px', minWidth: '320px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-              <h3 style={{ marginBottom: '16px', fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+              <h3 style={{ marginBottom: '16px', fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--text-primary)' }}>
                 Let's build something.
               </h3>
-              <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', marginBottom: '48px', maxWidth: '500px', lineHeight: 1.8 }}>
+              <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', marginBottom: '40px', maxWidth: '500px', lineHeight: 1.75 }}>
                 <span className="contact-keyword">Available</span> for{' '}
                 <span className="contact-keyword">collaboration</span>,{' '}
                 <span className="contact-keyword">hiring</span>, or just a friendly chat. Reach out across any of these platforms.
               </p>
               
-              <motion.div layout style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <motion.div layout style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
                 <motion.a 
                   layout
                   href="mailto:sakibreza035@gmail.com"
-                  whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                  className="cursor-target"
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn-nested-pill cursor-target"
                 >
-                  <Mail size={18} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>Email</span>
-                  <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
+                  <Mail size={16} style={{ color: 'var(--accent)' }} />
+                  <span>Email</span>
+                  <span className="btn-nested-icon">
+                    <ArrowUpRight size={13} />
+                  </span>
                 </motion.a>
                 
                 <motion.a 
                   layout
                   href="https://github.com/Hotaro26"
                   target="_blank" rel="noopener noreferrer"
-                  whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                  className="cursor-target"
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn-nested-pill cursor-target"
                 >
-                  <FaGithub size={18} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>GitHub</span>
-                  <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
+                  <FaGithub size={16} style={{ color: 'var(--accent)' }} />
+                  <span>GitHub</span>
+                  <span className="btn-nested-icon">
+                    <ArrowUpRight size={13} />
+                  </span>
                 </motion.a>
                 
                 <motion.button 
                   layout
                   onClick={handleCopyDiscord}
-                  whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                  className="cursor-target"
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', cursor: 'pointer', fontFamily: 'inherit' }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn-nested-pill cursor-target"
                 >
-                  <FaDiscord size={18} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>{copied ? 'Copied!' : 'flawed_mango'}</span>
-                  <Copy size={14} style={{ opacity: 0.5 }} />
+                  <FaDiscord size={16} style={{ color: 'var(--accent)' }} />
+                  <span>{copied ? 'Copied!' : 'flawed_mango'}</span>
+                  <span className="btn-nested-icon">
+                    <Copy size={13} />
+                  </span>
                 </motion.button>
                 <motion.button 
                   layout
                   onClick={handleCopyDiscordAlt}
-                  whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                  className="cursor-target"
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', cursor: 'pointer', fontFamily: 'inherit' }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn-nested-pill cursor-target"
                 >
-                  <FaDiscord size={18} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>{copiedAlt ? 'Copied!' : 'forest.nnymph'}</span>
-                  <Copy size={14} style={{ opacity: 0.5 }} />
+                  <FaDiscord size={16} style={{ color: 'var(--accent)' }} />
+                  <span>{copiedAlt ? 'Copied!' : 'forest.nnymph'}</span>
+                  <span className="btn-nested-icon">
+                    <Copy size={13} />
+                  </span>
                 </motion.button>
 
-                      <motion.a 
-                        layout
-                        href="https://pin.it/6pwDten3K"
-                        target="_blank" rel="noopener noreferrer"
-                        whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                        className="cursor-target"
-                        style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', whiteSpace: 'nowrap' }}
-                      >
-                        <FaPinterest size={18} style={{ color: 'var(--accent)' }} />
-                        <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>Pinterest</span>
-                        <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
-                      </motion.a>
+                <motion.a 
+                  layout
+                  href="https://pin.it/6pwDten3K"
+                  target="_blank" rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="btn-nested-pill cursor-target"
+                >
+                  <FaPinterest size={16} style={{ color: 'var(--accent)' }} />
+                  <span>Pinterest</span>
+                  <span className="btn-nested-icon">
+                    <ArrowUpRight size={13} />
+                  </span>
+                </motion.a>
 
                 <AnimatePresence>
                   {showExtraLinks && (
                     <>
-                      
                       <motion.a 
                         layout
-                        initial={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
-                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                        exit={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ duration: 0.2, delay: 0.05 }}
                         href="https://spacehey.com/hotaro"
                         target="_blank" rel="noopener noreferrer"
-                        whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                        className="cursor-target"
-                        style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', whiteSpace: 'nowrap' }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
+                        className="btn-nested-pill cursor-target"
                       >
-                        <TbBrandSpacehey size={18} style={{ color: 'var(--accent)' }} />
-                        <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>SpaceHey</span>
-                        <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
+                        <TbBrandSpacehey size={16} style={{ color: 'var(--accent)' }} />
+                        <span>SpaceHey</span>
+                        <span className="btn-nested-icon">
+                          <ArrowUpRight size={13} />
+                        </span>
                       </motion.a>
-
 
                       <motion.a 
                         layout
-                        initial={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
-                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                        exit={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
                         transition={{ duration: 0.2, delay: 0.15 }}
                         href="https://substack.com/@hotaro344?r=8kfre5&utm_campaign=profile&utm_medium=profile-page"
                         target="_blank" rel="noopener noreferrer"
-                        whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                        className="cursor-target"
-                        style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', whiteSpace: 'nowrap' }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.96 }}
+                        className="btn-nested-pill cursor-target"
                       >
-                        <SiSubstack size={18} style={{ color: 'var(--accent)' }} />
-                        <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>Substack</span>
-                        <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
+                        <SiSubstack size={16} style={{ color: 'var(--accent)' }} />
+                        <span>Substack</span>
+                        <span className="btn-nested-icon">
+                          <ArrowUpRight size={13} />
+                        </span>
                       </motion.a>
                     </>
                   )}
@@ -279,6 +280,7 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
               <Trash2 size={20} />
             </button>
           </div>
+          </div> {/* close double-bezel-core */}
         </motion.div>
       </div>
       <style>{`
@@ -349,18 +351,61 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
           transform: scale(0.95);
         }
 
-        .contact-dialog-box {
-          top: 10px;
-          left: -80px;
+        .contact-character-layout {
+          display: flex;
+          flex-direction: row;
+          align-items: flex-start;
+          justify-content: center;
+          position: relative;
+          width: 100%;
         }
 
-        @media (max-width: 900px) {
+        .contact-dialog-box {
+          position: relative;
+          background: var(--bg-secondary);
+          color: var(--text-primary);
+          padding: 12px 14px;
+          border-radius: 18px 18px 4px 18px;
+          border: 1px solid var(--border-subtle);
+          border-right: 3px solid var(--accent);
+          font-size: 10px;
+          font-style: italic;
+          line-height: 1.5;
+          width: 165px;
+          min-width: 150px;
+          max-width: 175px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+          z-index: 10;
+          pointer-events: none;
+          backdrop-filter: blur(12px);
+          margin-top: 36px;
+          margin-right: -12px;
+          flex-shrink: 0;
+        }
+
+        .contact-sticker-frame {
+          position: relative;
+          display: flex;
+          justify-content: center;
+          width: 100%;
+          max-width: 290px;
+          flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+          .contact-character-layout {
+            flex-direction: column;
+            align-items: center;
+          }
           .contact-dialog-box {
-            top: -30px;
-            left: 0px;
-            border-radius: 24px 24px 24px 0px !important;
-            border-right: 1px solid var(--border-subtle) !important;
-            border-left: 3px solid var(--accent) !important;
+            width: auto;
+            max-width: 240px;
+            margin-top: 0;
+            margin-right: 0;
+            margin-bottom: -16px;
+            border-radius: 18px 18px 18px 4px;
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 3px solid var(--accent);
           }
         }
 

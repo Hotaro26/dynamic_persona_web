@@ -27,7 +27,7 @@ function App() {
   const [accentColor, setAccentColor] = useState(() => {
     return localStorage.getItem('accent') || '#495057';
   });
-  const [theme] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     return localStorage.getItem('theme') || 'light';
   });
   const [currentView, setCurrentView] = useState<'home' | 'archive' | 'about'>('home');
@@ -50,6 +50,9 @@ function App() {
   useEffect(() => {
     const handleToggle = (e: any) => setTerminalEnabled(e.detail);
     window.addEventListener('terminal-bg-change', handleToggle);
+
+    const handleThemeChange = (e: any) => setTheme(e.detail);
+    window.addEventListener('theme-change', handleThemeChange);
     
     const observer = new MutationObserver(() => {
       const newAccent = document.documentElement.style.getPropertyValue('--accent').trim();
@@ -60,6 +63,7 @@ function App() {
 
     return () => {
       window.removeEventListener('terminal-bg-change', handleToggle);
+      window.removeEventListener('theme-change', handleThemeChange);
       observer.disconnect();
     };
   }, []);
@@ -121,151 +125,173 @@ function App() {
       />
       
       <header style={{ 
-        height: 'auto',
-        minHeight: '80px',
-        borderBottom: '1px solid var(--border-strong)', 
         position: 'sticky', 
-        top: 0, 
-        background: 'color-mix(in srgb, var(--bg-primary), transparent 35%)', 
-        backdropFilter: 'blur(16px)', 
-        zIndex: 10,
-        display: 'flex',
-        alignItems: 'center'
+        top: '16px', 
+        zIndex: 100,
+        width: '100%',
+        maxWidth: 'var(--container-max)',
+        margin: '0 auto',
+        padding: '0 16px'
       }}>
-        <div className="technical-grid" style={{ 
-          paddingTop: 0,
-          paddingBottom: 0,
+        <div style={{
           width: '100%',
-          alignItems: 'center'
+          borderRadius: '24px',
+          border: '1px solid var(--border-strong)',
+          background: 'color-mix(in srgb, var(--bg-primary) 80%, transparent)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
+          boxShadow: 'var(--outer-glow), var(--inner-highlight)',
+          display: 'flex',
+          flexDirection: 'column',
+          transition: 'all 0.25s var(--ease-out)',
+          padding: '0 20px'
         }}>
-          <div className="grid-span-3 tablet-span-4 mobile-span-12 logo-container" style={{ display: 'flex', alignItems: 'center', height: '80px', justifyContent: 'space-between', width: '100%' }}>
-            <motion.span 
-              onClick={() => setCurrentView('home')}
-              whileHover={{ color: 'var(--accent)' }}
-              className="mono cursor-target" 
-              style={{ fontWeight: 700, fontSize: '16px', letterSpacing: '-0.05em', cursor: 'pointer', transition: 'color 0.2s' }}
-            >
-              hotaro
-            </motion.span>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            minHeight: '64px',
+            width: '100%'
+          }}>
+            <div className="logo-container" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <motion.span 
+                onClick={() => setCurrentView('home')}
+                whileHover={{ color: 'var(--accent)', scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className="mono cursor-target" 
+                style={{ fontWeight: 800, fontSize: '15px', letterSpacing: '-0.04em', cursor: 'pointer', transition: 'color 0.2s' }}
+              >
+                hotaro
+              </motion.span>
+              <span className="eyebrow-badge hide-mobile" style={{ fontSize: '9px', padding: '2px 8px' }}>
+                <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--accent)' }} />
+                PORTFOLIO
+              </span>
+            </div>
+
             <button 
               className="mobile-menu-toggle cursor-target"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', position: 'relative', width: '24px', height: '24px' }}
+              style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', position: 'relative', width: '28px', height: '28px' }}
             >
               <AnimatePresence mode="wait">
                 {isMobileMenuOpen ? (
                   <motion.div key="close" initial={{ opacity: 0, rotate: -90, scale: 0.8 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={{ opacity: 0, rotate: 90, scale: 0.8 }} transition={{ duration: 0.2 }} style={{ display: 'flex' }}>
-                    <X size={24} />
+                    <X size={22} />
                   </motion.div>
                 ) : (
-                  <motion.div key="menu" initial={{ opacity: 0, rotate: 90, scale: 0.8 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={{ opacity: 0, rotate: -90, scale: 0.8 }} transition={{ duration: 0.2 }} style={{ display: 'flex' }}>
-                    <Menu size={24} />
+                  <motion.div key="menu" initial={{ opacity: 0, rotate: 90, scale: 0.8 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={{ opacity: 0, rotate: 90, scale: 0.8 }} transition={{ duration: 0.2 }} style={{ display: 'flex' }}>
+                    <Menu size={22} />
                   </motion.div>
                 )}
               </AnimatePresence>
             </button>
-          </div>
-          <div className={`grid-span-9 tablet-span-8 mobile-span-12 header-actions ${isMobileMenuOpen ? 'mobile-open' : ''}`} style={{ 
-            display: 'flex', 
-            justifyContent: 'flex-end', 
-            alignItems: 'center', 
-            gap: '24px', 
-            height: '80px' 
-          }}>
-            <AccentPicker />
-            <ThemeToggle />
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <motion.button 
-                onClick={toggleStickers}
-                whileHover={{ scale: 1.1, color: 'var(--accent)' }}
-                className="cursor-target"
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: stickersEnabled ? 'var(--text-primary)' : 'var(--text-muted)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s ease',
-                  padding: '8px'
-                }}
-                title={stickersEnabled ? "Disable Characters" : "Enable Characters"}
-              >
-                {stickersEnabled ? <ImageOff size={20} /> : <Image size={20} />}
-              </motion.button>
+
+            <div className={`header-actions ${isMobileMenuOpen ? 'mobile-open' : ''}`} style={{ 
+              display: 'flex', 
+              alignItems: 'center', 
+              gap: '20px'
+            }}>
+              <AccentPicker />
+              <ThemeToggle />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <motion.button 
+                  onClick={toggleStickers}
+                  whileHover={{ scale: 1.08, color: 'var(--accent)' }}
+                  whileTap={{ scale: 0.94 }}
+                  className="cursor-target"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: stickersEnabled ? 'var(--text-primary)' : 'var(--text-muted)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    transition: 'color 0.2s ease',
+                    padding: '8px',
+                    borderRadius: '8px'
+                  }}
+                  title={stickersEnabled ? "Disable Characters" : "Enable Characters"}
+                >
+                  {stickersEnabled ? <ImageOff size={18} /> : <Image size={18} />}
+                </motion.button>
+
+                <motion.button 
+                  onClick={() => {
+                    setCurrentView('about');
+                    setIsMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  whileHover={{ scale: 1.08, color: 'var(--accent)' }}
+                  whileTap={{ scale: 0.94 }}
+                  className="cursor-target"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: currentView === 'about' ? 'var(--accent)' : 'var(--text-primary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    transition: 'color 0.2s ease',
+                    padding: '8px',
+                    borderRadius: '8px'
+                  }}
+                  title="About Me"
+                >
+                  <User size={18} />
+                </motion.button>
+
+                <motion.button 
+                  onClick={() => {
+                    setCurrentView('archive');
+                    setIsMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  whileHover={{ scale: 1.08, color: 'var(--accent)' }}
+                  whileTap={{ scale: 0.94 }}
+                  className="cursor-target"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: currentView === 'archive' ? 'var(--accent)' : 'var(--text-primary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    transition: 'color 0.2s ease',
+                    padding: '8px',
+                    borderRadius: '8px'
+                  }}
+                  title="Archive"
+                >
+                  <Archive size={18} />
+                </motion.button>
+              </div>
 
               <motion.button 
                 onClick={() => {
-                  setCurrentView('about');
+                  setCurrentView('home');
                   setIsMobileMenuOpen(false);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 100);
                 }}
-                whileHover={{ scale: 1.1, color: 'var(--accent)' }}
-                className="cursor-target"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                className="btn-nested-pill cursor-target"
                 style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: currentView === 'about' ? 'var(--accent)' : 'var(--text-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s ease',
-                  padding: '8px'
+                  fontSize: '11px',
+                  padding: '6px 10px 6px 16px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.08em'
                 }}
-                title="About Me"
               >
-                <User size={20} />
-              </motion.button>
-
-              <motion.button 
-                onClick={() => {
-                  setCurrentView('archive');
-                  setIsMobileMenuOpen(false);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                whileHover={{ scale: 1.1, color: 'var(--accent)' }}
-                className="cursor-target"
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: currentView === 'archive' ? 'var(--accent)' : 'var(--text-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s ease',
-                  padding: '8px'
-                }}
-                title="Archive"
-              >
-                <Archive size={20} />
+                <span>Contact</span>
+                <span className="btn-nested-icon" style={{ width: '22px', height: '22px' }}>
+                  <span style={{ fontSize: '11px' }}>↗</span>
+                </span>
               </motion.button>
             </div>
-            <motion.button 
-              onClick={() => {
-                setCurrentView('home');
-                setIsMobileMenuOpen(false);
-                setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 100);
-              }}
-              whileHover={{ y: -2, background: 'var(--accent)', color: 'var(--bg-primary)' }}
-              className="mono cursor-target"
-              style={{
-                background: 'var(--bg-tertiary)',
-                color: 'var(--text-primary)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '100px',
-                padding: '8px 20px',
-                fontSize: '12px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                textTransform: 'uppercase'
-              }}
-            >
-              Contact Me
-            </motion.button>
           </div>
         </div>
       </header>

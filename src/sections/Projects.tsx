@@ -68,108 +68,129 @@ export const Projects = () => {
   }, [selected]);
 
   return (
-    <section className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '64px' }}>
-      <div style={{ gridColumn: '1 / span 12', margin: '32px 0' }}>
-        <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 02: PINNED_REPOSITORIES ]</h2>
+    <section className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '80px', paddingTop: '64px' }}>
+      <div style={{ gridColumn: '1 / span 12', marginBottom: '24px' }}>
+        <span className="eyebrow-badge mono">02 // SELECTED REPOSITORIES</span>
       </div>
 
-      {PROJECTS.map((project, index) => {
-        let borderRadius = '4px';
-        if (index === 0) borderRadius = '24px 4px 4px 4px';
-        else if (index === 2) borderRadius = '4px 24px 4px 4px';
-        else if (index === 3) borderRadius = '4px 4px 4px 24px';
-        else if (index === 5) borderRadius = '4px 4px 24px 4px';
-
+      {PROJECTS.map((project) => {
         return (
           <div key={project.id} className="grid-span-4 tablet-span-12">
-            <PixelCard variant="pink" speed={20} gap={6} noFocus={false} style={{ borderRadius }}>
-            <motion.div
-              style={{ padding: '24px', cursor: 'pointer', height: '100%' }}
-              onClick={() => setSelected(project.id)}
-              whileHover={{ 
-                y: -4, 
-                background: 'rgba(255, 255, 255, 0.05)',
-              }}
-            >
-              <div className="mono" style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '8px' }}>
-                ID_{project.id.toUpperCase()}
-              </div>
-              <h3 style={{ marginBottom: '12px' }}>
-                <DecryptedText 
-                  text={project.title}
-                  animateOn="view"
-                  speed={40}
-                  className="revealed"
-                  encryptedClassName="encrypted"
-                />
-              </h3>
-              <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-                {project.description}
-              </p>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {project.tech.map(t => (
-                  <span key={t} className="mono" style={{ fontSize: '10px', background: 'var(--bg-tertiary)', padding: '2px 6px' }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </PixelCard>
-        </div>
+            <div className="double-bezel-shell" style={{ height: '100%' }}>
+              <PixelCard variant="pink" speed={20} gap={6} noFocus={false} style={{ borderRadius: '20px', height: '100%' }}>
+                <motion.div
+                  style={{ padding: '24px', cursor: 'pointer', height: '100%', display: 'flex', flexDirection: 'column' }}
+                  onClick={() => setSelected(project.id)}
+                  whileHover={{ 
+                    y: -3, 
+                    background: 'rgba(255, 255, 255, 0.03)',
+                  }}
+                  transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                    <span className="mono" style={{ fontSize: '10px', color: 'var(--text-muted)' }}>
+                      ID_{project.id.toUpperCase()}
+                    </span>
+                    <span className="mono" style={{ fontSize: '9px', color: 'var(--accent)', background: 'var(--accent-muted)', padding: '2px 8px', borderRadius: '100px', border: '1px solid var(--border-subtle)' }}>
+                      EXP
+                    </span>
+                  </div>
+                  <h3 style={{ marginBottom: '10px', fontSize: '1.25rem', letterSpacing: '-0.02em' }}>
+                    <DecryptedText 
+                      text={project.title}
+                      animateOn="view"
+                      speed={40}
+                      className="revealed"
+                      encryptedClassName="encrypted"
+                    />
+                  </h3>
+                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '20px', flexGrow: 1, lineHeight: 1.6 }}>
+                    {project.description}
+                  </p>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: 'auto' }}>
+                    {project.tech.map(t => (
+                      <span key={t} className="mono" style={{ fontSize: '10px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)', borderRadius: '100px', padding: '3px 8px', color: 'var(--text-primary)' }}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              </PixelCard>
+            </div>
+          </div>
         );
       })}
 
       <AnimatePresence>
         {selected && (
-          <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 101 }}>
+          <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 101, padding: '16px' }}>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
               style={{
                 position: 'absolute',
                 top: 0, left: 0, right: 0, bottom: 0,
-                background: 'rgba(0,0,0,0.8)',
-                backdropFilter: 'blur(4px)',
+                background: 'rgba(0,0,0,0.7)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
                 cursor: 'zoom-out'
               }}
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="border-box project-modal"
+              className="double-bezel-shell project-modal"
               style={{
-                width: '90%',
-                maxWidth: '700px',
-                background: 'var(--bg-primary)',
+                width: '100%',
+                maxWidth: '680px',
                 position: 'relative',
                 zIndex: 102,
-                boxShadow: '0 20px 50px rgba(0,0,0,0.3)'
+                borderRadius: '28px',
+                boxShadow: '0 24px 60px rgba(0,0,0,0.4)',
+                padding: '4px'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '24px' }}>
-                <div>
-                  <div className="mono" style={{ fontSize: '10px', color: 'var(--accent)', marginBottom: '8px' }}>
-                    [ REPO_SPECS ]
+              <div className="double-bezel-core" style={{ padding: '36px', borderRadius: '24px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px' }}>
+                  <div>
+                    <div className="mono eyebrow-badge" style={{ marginBottom: '10px' }}>
+                      [ REPO_SPECS ]
+                    </div>
+                    <h3 style={{ fontSize: '2rem', letterSpacing: '-0.03em' }}>{PROJECTS.find(p => p.id === selected)?.title}</h3>
                   </div>
-                  <h3 style={{ fontSize: '2rem' }}>{PROJECTS.find(p => p.id === selected)?.title}</h3>
-                </div>
-                <button onClick={() => setSelected(null)} style={{ border: 'none', padding: '8px' }}>
-                  <X size={20} />
-                </button>
-              </div>
-
-              <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.6 }}>
-                {PROJECTS.find(p => p.id === selected)?.longDescription}
-              </p>
-
-              <div style={{ display: 'flex', gap: '16px', borderTop: '1px solid var(--border-subtle)', paddingTop: '24px' }}>
-                <a href={PROJECTS.find(p => p.id === selected)?.links.github} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
-                  <button className="mono" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
-                    <Terminal size={14} /> GITHUB_REPO
+                  <button onClick={() => setSelected(null)} style={{ border: 'none', padding: '8px', borderRadius: '50%', background: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>
+                    <X size={18} />
                   </button>
-                </a>
+                </div>
+
+                <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', marginBottom: '28px', lineHeight: 1.7 }}>
+                  {PROJECTS.find(p => p.id === selected)?.longDescription}
+                </p>
+
+                <div style={{ display: 'flex', gap: '16px', borderTop: '1px solid var(--border-subtle)', paddingTop: '24px', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                    {PROJECTS.find(p => p.id === selected)?.tech.map(t => (
+                      <span key={t} className="mono" style={{ fontSize: '10px', background: 'var(--accent-muted)', border: '1px solid var(--border-subtle)', borderRadius: '100px', padding: '4px 10px', color: 'var(--accent)' }}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a 
+                    href={PROJECTS.find(p => p.id === selected)?.links.github} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="btn-nested-pill cursor-target"
+                  >
+                    <Terminal size={14} style={{ color: 'var(--accent)' }} />
+                    <span>View Repository</span>
+                    <span className="btn-nested-icon">↗</span>
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>

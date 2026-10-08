@@ -95,8 +95,8 @@ export const Blogs = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
           <motion.button
             onClick={onGoHome}
             whileHover={{ y: -4, backgroundColor: 'var(--accent)', color: 'var(--bg-primary)' }}
-            whileTap={{ scale: 0.9 }}
-            initial={{ opacity: 0, scale: 0 }}
+            whileTap={{ scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: 'spring', stiffness: 200, delay: 0.4 }}
             style={{
@@ -121,50 +121,57 @@ export const Blogs = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
         )}
       </div>
 
-      <div style={{ gridColumn: '1 / span 12', margin: '32px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1 }}>
-        <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 04: DIGI_DIARY_ENTRIES ]</h2>
-        <a href="https://github.com/Hotaro26/digi-diary" target="_blank" rel="noopener noreferrer" className="mono" style={{ fontSize: '10px', color: 'var(--accent)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <Book size={10} /> SOURCE: DIGI-DIARY.git
+      <div style={{ gridColumn: '1 / span 12', margin: '32px 0 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1 }}>
+        <span className="eyebrow-badge mono">ARCHIVE // DISPATCHES & DIARY</span>
+        <a href="https://github.com/Hotaro26/digi-diary" target="_blank" rel="noopener noreferrer" className="mono btn-nested-pill cursor-target" style={{ fontSize: '10px', padding: '4px 10px 4px 14px' }}>
+          <Book size={12} style={{ color: 'var(--accent)' }} />
+          <span>digi-diary.git</span>
+          <span className="btn-nested-icon" style={{ width: '18px', height: '18px' }}>↗</span>
         </a>
       </div>
 
-      <div style={{ gridColumn: '1 / span 12', display: 'flex', flexDirection: 'column', gap: '8px', position: 'relative', zIndex: 1 }}>
+      <div style={{ gridColumn: '1 / span 12', display: 'flex', flexDirection: 'column', gap: '12px', position: 'relative', zIndex: 1 }}>
         <AnimatePresence initial={false}>
           {displayedPosts.map((post, idx) => (
             <motion.div
               key={post.id}
               layout="position"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ delay: showAll ? 0 : idx * 0.1 }}
-              whileHover={{ background: 'var(--bg-secondary)', borderColor: 'var(--accent)' }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ delay: showAll ? 0 : idx * 0.08, duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+              whileHover={{ y: -2 }}
               onClick={() => setSelected(post)}
-              className="border-box"
-              style={{ 
-                display: 'grid', 
-                gridTemplateColumns: 'repeat(12, 1fr)', 
-                gap: '16px',
-                alignItems: 'center',
-                cursor: 'pointer',
-                borderLeft: '4px solid var(--accent)'
-              }}
+              className="double-bezel-shell"
+              style={{ cursor: 'pointer' }}
             >
-              <div className="mono grid-span-2 tablet-span-4 mobile-span-12" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                {post.date}
-              </div>
-              <div className="grid-span-6 tablet-span-8 mobile-span-12">
-                <h3 style={{ fontSize: '1rem', fontWeight: 600 }}>{post.title}</h3>
-              </div>
-              <div className="mono grid-span-3 tablet-span-10 mobile-span-10" style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {post.tags.map(tag => (
-                  <span key={tag} style={{ fontSize: '9px', background: 'var(--bg-tertiary)', padding: '2px 6px', borderRadius: '2px' }}>
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-              <div className="grid-span-1 tablet-span-2 mobile-span-2" style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <ArrowUpRight size={14} color="var(--text-muted)" />
+              <div 
+                className="double-bezel-core"
+                style={{ 
+                  display: 'grid', 
+                  gridTemplateColumns: 'repeat(12, 1fr)', 
+                  gap: '16px',
+                  alignItems: 'center',
+                  padding: '16px 20px',
+                  borderLeft: '3px solid var(--accent)'
+                }}
+              >
+                <div className="mono grid-span-2 tablet-span-4 mobile-span-12" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                  {post.date}
+                </div>
+                <div className="grid-span-6 tablet-span-8 mobile-span-12">
+                  <h3 style={{ fontSize: '1.05rem', fontWeight: 600, letterSpacing: '-0.015em' }}>{post.title}</h3>
+                </div>
+                <div className="mono grid-span-3 tablet-span-10 mobile-span-10" style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                  {post.tags.map(tag => (
+                    <span key={tag} style={{ fontSize: '9px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)', padding: '2px 8px', borderRadius: '100px', color: 'var(--text-secondary)' }}>
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="grid-span-1 tablet-span-2 mobile-span-2" style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <ArrowUpRight size={14} color="var(--accent)" />
+                </div>
               </div>
             </motion.div>
           ))}

@@ -20,8 +20,10 @@ export const ThemeToggle = () => {
   const toggle = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
+    document.documentElement.setAttribute('data-theme', newTheme);
+    document.documentElement.style.backgroundColor = newTheme === 'dark' ? '#070709' : '#fcfcfd';
     localStorage.setItem('theme', newTheme);
-    window.location.reload();
+    window.dispatchEvent(new CustomEvent('theme-change', { detail: newTheme }));
   };
 
   return (

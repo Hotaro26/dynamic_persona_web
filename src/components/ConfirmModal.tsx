@@ -30,27 +30,29 @@ export const ConfirmModal = ({ isOpen, onConfirm, onCancel }: ConfirmModalProps)
           />
 
           <motion.div
-            initial={{ scale: 0.9, opacity: 0, x: 50 }}
-            animate={{ scale: 1, opacity: 1, x: 0 }}
-            exit={{ scale: 0.9, opacity: 0, x: 50 }}
+            initial={{ scale: 0.95, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="border-box confirm-modal"
+            className="double-bezel-shell confirm-modal"
             style={{
               position: 'relative',
-              width: '400px',
-              maxWidth: '85%',
-              background: 'var(--bg-primary)',
-              padding: '32px',
-              borderRadius: '24px',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+              width: '420px',
+              maxWidth: '88%',
+              borderRadius: '28px',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
               pointerEvents: 'auto',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '24px',
-              border: '1px solid var(--border-strong)',
-              zIndex: 2
+              zIndex: 2,
+              padding: '4px'
             }}
           >
+            <div className="double-bezel-core" style={{
+              padding: '32px',
+              borderRadius: '24px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '20px'
+            }}>
             {/* Character popping out from the left side */}
             <motion.img
               className="confirm-img"
@@ -70,15 +72,17 @@ export const ConfirmModal = ({ isOpen, onConfirm, onCancel }: ConfirmModalProps)
               }}
             />
             
-            <div className="mono" style={{ color: 'var(--accent)', fontSize: '12px' }}>
-              [ SYSTEM_CONFIRMATION ]
+            <div>
+              <span className="eyebrow-badge mono" style={{ fontSize: '9px' }}>
+                SYSTEM CONFIRMATION
+              </span>
             </div>
             
-            <h3 style={{ fontSize: '1.2rem', lineHeight: 1.5, margin: 0, color: 'var(--text-primary)' }}>
+            <h3 style={{ fontSize: '1.2rem', lineHeight: 1.5, margin: 0, color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
               Are you sure you want to disable the interactive guide characters?
             </h3>
             
-            <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-end', marginTop: '8px' }}>
+            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '8px' }}>
               <button 
                 onClick={onCancel}
                 className="mono cursor-target"
@@ -86,14 +90,12 @@ export const ConfirmModal = ({ isOpen, onConfirm, onCancel }: ConfirmModalProps)
                   background: 'transparent',
                   border: '1px solid var(--border-subtle)',
                   color: 'var(--text-primary)',
-                  padding: '10px 20px',
+                  padding: '8px 18px',
                   borderRadius: '100px',
                   cursor: 'pointer',
                   fontSize: '11px',
-                  transition: 'all 0.2s ease'
+                  transition: 'all 0.18s ease'
                 }}
-                onMouseOver={(e) => e.currentTarget.style.background = 'var(--bg-secondary)'}
-                onMouseOut={(e) => e.currentTarget.style.background = 'transparent'}
               >
                 CANCEL
               </button>
@@ -104,20 +106,18 @@ export const ConfirmModal = ({ isOpen, onConfirm, onCancel }: ConfirmModalProps)
                   background: 'var(--accent)',
                   border: 'none',
                   color: 'var(--bg-primary)',
-                  padding: '10px 20px',
+                  padding: '8px 20px',
                   borderRadius: '100px',
                   cursor: 'pointer',
                   fontSize: '11px',
-                  fontWeight: 'bold',
-                  transition: 'transform 0.1s ease'
+                  fontWeight: 700,
+                  transition: 'all 0.18s ease'
                 }}
-                onMouseDown={(e) => e.currentTarget.style.transform = 'scale(0.95)'}
-                onMouseUp={(e) => e.currentTarget.style.transform = 'scale(1)'}
-                onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
               >
                 DISABLE
               </button>
             </div>
+            </div> {/* close double-bezel-core */}
           </motion.div>
         </div>
       )}

@@ -100,27 +100,25 @@ export const AboutPrompt: React.FC<AboutPromptProps> = ({ onExplore, stickersEna
             </div>
             <motion.button
               onClick={onExplore}
-              whileHover={{ y: -2, backgroundColor: 'var(--accent)', color: 'var(--bg-primary)' }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
+              className="btn-nested-pill cursor-target"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-                padding: '8px 12px',
-                background: 'var(--bg-tertiary)',
-                color: 'var(--text-primary)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '8px',
                 fontSize: '10px',
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                textTransform: 'uppercase',
-                width: '100%'
+                padding: '6px 10px 6px 14px',
+                width: '100%',
+                justifyContent: 'space-between',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase'
               }}
             >
-              <Sparkles size={10} /> Explore About Me <ArrowRight size={10} />
+              <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <Sparkles size={11} style={{ color: 'var(--accent)' }} />
+                <span>Profile Dossier</span>
+              </span>
+              <span className="btn-nested-icon" style={{ width: '20px', height: '20px' }}>
+                <ArrowRight size={10} />
+              </span>
             </motion.button>
           </motion.div>
 

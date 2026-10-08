@@ -87,8 +87,8 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
           <motion.button
             onClick={onGoHome}
             whileHover={{ y: -4, backgroundColor: 'var(--accent)', color: 'var(--bg-primary)' }}
-            whileTap={{ scale: 0.9 }}
-            initial={{ opacity: 0, scale: 0 }}
+            whileTap={{ scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: 'spring', stiffness: 200, delay: 0.4 }}
             style={{
@@ -113,8 +113,8 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
         )}
       </div>
 
-      <div style={{ gridColumn: '1 / span 12', margin: '32px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1 }}>
-        <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 06: ABOUT_ME_PROTOCOL ]</h2>
+      <div style={{ gridColumn: '1 / span 12', margin: '32px 0 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1 }}>
+        <span className="eyebrow-badge mono">06 // PROFILE DOSSIER</span>
       </div>
 
       {/* Tabs / Navigation inside About Me */}
@@ -168,36 +168,42 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
               style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '24px' }}
             >
               <div className="grid-span-8 tablet-span-12" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <div className="border-box bio-article-container">
-                  <h3 style={{ fontSize: '1.8rem', marginBottom: '16px' }}>
-                    <DecryptedText text="Hey, I'm Hotaro." animateOn="view" speed={40} />
-                  </h3>
-                  <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '16px' }}>
-                    I'm a <span className="bio-keyword">17 y/o boy</span> and a <span className="bio-keyword">self-taught</span> <span className="bio-keyword">independent developer</span> focused on building beautiful, performant, and type-safe <span className="bio-keyword">cross-platform software</span>. My coding journey is driven by a deep curiosity about how things work under the hood and a passion for crafting pixel-perfect, interactive user interfaces.
-                  </p>
-                  <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                    Whether I'm writing native Android apps with <span className="bio-keyword">Kotlin</span> and <span className="bio-keyword">Compose</span>, designing multi-platform downloaders with <span className="bio-keyword">Flutter</span> and <span className="bio-keyword">Dart</span>, or tinkering with web apps in <span className="bio-keyword">React</span> and <span className="bio-keyword">TypeScript</span>, I prioritize <span className="bio-keyword">clean architecture</span> and seamless usability. Beyond building applications, I love customizing my development environment, optimizing tools, and diving into <span className="bio-keyword">system-level configs</span>.
-                  </p>
+                <div className="double-bezel-shell">
+                  <div className="double-bezel-core bio-article-container" style={{ padding: '36px 32px' }}>
+                    <h3 style={{ fontSize: '2rem', marginBottom: '16px', letterSpacing: '-0.03em' }}>
+                      <DecryptedText text="Hey, I'm Hotaro." animateOn="view" speed={40} />
+                    </h3>
+                    <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '16px' }}>
+                      I'm a <span className="bio-keyword">17 y/o boy</span> and a <span className="bio-keyword">self-taught</span> <span className="bio-keyword">independent developer</span> focused on building beautiful, performant, and type-safe <span className="bio-keyword">cross-platform software</span>. My coding journey is driven by a deep curiosity about how things work under the hood and a passion for crafting pixel-perfect, interactive user interfaces.
+                    </p>
+                    <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
+                      Whether I'm writing native Android apps with <span className="bio-keyword">Kotlin</span> and <span className="bio-keyword">Compose</span>, designing multi-platform downloaders with <span className="bio-keyword">Flutter</span> and <span className="bio-keyword">Dart</span>, or tinkering with web apps in <span className="bio-keyword">React</span> and <span className="bio-keyword">TypeScript</span>, I prioritize <span className="bio-keyword">clean architecture</span> and seamless usability. Beyond building applications, I love customizing my development environment, optimizing tools, and diving into <span className="bio-keyword">system-level configs</span>.
+                    </p>
+                  </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-                  <div className="border-box" style={{ borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div className="mono" style={{ fontSize: '11px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Coffee size={12} />
-                      PHILOSOPHY
+                  <div className="double-bezel-shell">
+                    <div className="double-bezel-core" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      <div className="mono" style={{ fontSize: '11px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
+                        <Coffee size={13} />
+                        PHILOSOPHY
+                      </div>
+                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                        "Keep it simple, make it expressive, and enjoy the process. Good design is as little design as possible."
+                      </p>
                     </div>
-                    <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                      "Keep it simple, make it expressive, and enjoy the process. Good design is as little design as possible."
-                    </p>
                   </div>
-                  <div className="border-box" style={{ borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div className="mono" style={{ fontSize: '11px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Code size={12} />
-                      DEVELOPMENT
+                  <div className="double-bezel-shell">
+                    <div className="double-bezel-core" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                      <div className="mono" style={{ fontSize: '11px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600 }}>
+                        <Code size={13} />
+                        DEVELOPMENT
+                      </div>
+                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                        Believer in open-source software, type-safety, and smooth animations that make web and mobile apps feel alive.
+                      </p>
                     </div>
-                    <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                      Believer in open-source software, type-safety, and smooth animations that make web and mobile apps feel alive.
-                    </p>
                   </div>
                 </div>
               </div>
@@ -244,53 +250,57 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
               style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '24px' }}
             >
               <div className="grid-span-6 tablet-span-12">
-                <div className="border-box mono" style={{ borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Settings size={14} /> WORKSTATION_CONFIG
-                  </div>
-                  {[
-                    { key: 'OS', val: 'Arch Linux (x86_64)' },
-                    { key: 'WINDOW_MANAGER', val: 'Niri (Wayland Tiling WM)' },
-                    { key: 'SHELL', val: 'Bash / Zsh with custom prompts' },
-                    { key: 'TERMINAL_EMULATOR', val: 'Alacritty / Kitty' },
-                    { key: 'EDITOR_ENVIRONMENT', val: 'Neovim (LazyVim base)' },
-                    { key: 'DOTFILES', val: 'Noctalia Config' }
-                  ].map((spec) => (
-                    <div key={spec.key} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dotted var(--border-subtle)', paddingBottom: '8px', fontSize: '12px' }}>
-                      <span style={{ color: 'var(--text-muted)' }}>{spec.key}</span>
-                      <span style={{ color: 'var(--accent)', fontWeight: 500 }}>{spec.val}</span>
+                <div className="double-bezel-shell">
+                  <div className="double-bezel-core mono" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Settings size={14} /> WORKSTATION_CONFIG
                     </div>
-                  ))}
+                    {[
+                      { key: 'OS', val: 'Arch Linux (x86_64)' },
+                      { key: 'WINDOW_MANAGER', val: 'Niri (Wayland Tiling WM)' },
+                      { key: 'SHELL', val: 'Bash / Zsh with custom prompts' },
+                      { key: 'TERMINAL_EMULATOR', val: 'Alacritty / Kitty' },
+                      { key: 'EDITOR_ENVIRONMENT', val: 'Neovim (LazyVim base)' },
+                      { key: 'DOTFILES', val: 'Noctalia Config' }
+                    ].map((spec) => (
+                      <div key={spec.key} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dotted var(--border-subtle)', paddingBottom: '8px', fontSize: '12px' }}>
+                        <span style={{ color: 'var(--text-muted)' }}>{spec.key}</span>
+                        <span style={{ color: 'var(--accent)', fontWeight: 500 }}>{spec.val}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               <div className="grid-span-6 tablet-span-12">
-                <div className="border-box mono" style={{ borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Code size={14} /> LANGUAGE_SPECIFICATIONS
-                  </div>
-                  {[
-                    { lang: 'Dart / Flutter', level: 90 },
-                    { lang: 'TypeScript / React', level: 85 },
-                    { lang: 'Kotlin / Compose', level: 80 },
-                    { lang: 'Python / OpenCV', level: 75 },
-                    { lang: 'Shell Scripting', level: 70 }
-                  ].map((item) => (
-                    <div key={item.lang} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                        <span>{item.lang}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>{item.level}%</span>
-                      </div>
-                      <div style={{ width: '100%', height: '4px', background: 'var(--bg-tertiary)', borderRadius: '2px', overflow: 'hidden' }}>
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${item.level}%` }}
-                          transition={{ duration: 1, ease: 'easeOut' }}
-                          style={{ height: '100%', background: 'var(--accent)' }}
-                        />
-                      </div>
+                <div className="double-bezel-shell">
+                  <div className="double-bezel-core mono" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '12px', fontWeight: 600, fontSize: '12px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Code size={14} /> LANGUAGE_SPECIFICATIONS
                     </div>
-                  ))}
+                    {[
+                      { lang: 'Dart / Flutter', level: 90 },
+                      { lang: 'TypeScript / React', level: 85 },
+                      { lang: 'Kotlin / Compose', level: 80 },
+                      { lang: 'Python / OpenCV', level: 75 },
+                      { lang: 'Shell Scripting', level: 70 }
+                    ].map((item) => (
+                      <div key={item.lang} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+                          <span>{item.lang}</span>
+                          <span style={{ color: 'var(--text-muted)' }}>{item.level}%</span>
+                        </div>
+                        <div style={{ width: '100%', height: '4px', background: 'var(--bg-tertiary)', borderRadius: '2px', overflow: 'hidden' }}>
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${item.level}%` }}
+                            transition={{ duration: 1, ease: 'easeOut' }}
+                            style={{ height: '100%', background: 'var(--accent)' }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -314,24 +324,27 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
                 return (
                   <div key={index} className="grid-span-4 tablet-span-12">
                     <motion.div
-                      whileHover={{ y: -4, borderColor: 'var(--accent)', background: 'var(--bg-secondary)' }}
-                      className="border-box"
-                      style={{ borderRadius: '16px', height: '100%', display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                      className="double-bezel-shell"
+                      style={{ height: '100%' }}
                     >
-                      <div style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '50%',
-                        background: 'var(--bg-tertiary)',
-                        color: 'var(--accent)'
-                      }}>
-                        <Icon size={18} />
+                      <div className="double-bezel-core" style={{ height: '100%', display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
+                        <div style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: '50%',
+                          background: 'var(--bg-tertiary)',
+                          color: 'var(--accent)'
+                        }}>
+                          <Icon size={18} />
+                        </div>
+                        <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>{hobby.title}</h3>
+                        <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{hobby.desc}</p>
                       </div>
-                      <h3 style={{ fontSize: '1.2rem', fontWeight: 600 }}>{hobby.title}</h3>
-                      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{hobby.desc}</p>
                     </motion.div>
                   </div>
                 );
