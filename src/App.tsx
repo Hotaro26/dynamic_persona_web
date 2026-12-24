@@ -29,12 +29,12 @@ function App() {
   });
   const [accentColor, setAccentColor] = useState(() => {
     const saved = localStorage.getItem('accent');
-    const isDark = localStorage.getItem('theme') === 'dark';
+    const isDark = (localStorage.getItem('theme') || 'dark') === 'dark';
     if (!isDark && saved?.toLowerCase() === '#ffffff') return '#495057';
     return saved || (isDark ? '#ffffff' : '#495057');
   });
   const [theme] = useState(() => {
-    return localStorage.getItem('theme') || 'light';
+    return localStorage.getItem('theme') || 'dark';
   });
   const [currentView, setCurrentView] = useState<'home' | 'archive' | 'about'>('home');
   const [stickersEnabled, setStickersEnabled] = useState(() => {
@@ -301,9 +301,9 @@ function App() {
         {currentView === 'home' ? (
           <>
             <Hero />
-            <WavyDivider />
+            <WavyDivider creature="cat" />
             <Skills />
-            <WavyDivider />
+            <WavyDivider creature="bird" />
             <Projects />
             <WavyDivider />
             <Experience />
@@ -335,7 +335,7 @@ function App() {
         )}
       </main>
 
-      <WavyDivider />
+      <WavyDivider creature="fox" />
       <footer style={{ marginTop: '16px' }}>
         <div style={{ 
           maxWidth: 'var(--container-max)', 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, X } from 'lucide-react';
 import PixelCard from '../components/PixelCard';
 import DecryptedText from '../components/DecryptedText';
+import { PeekCat } from '../components/PeekCat';
 
 const PROJECTS = [
   {
@@ -57,6 +58,33 @@ const PROJECTS = [
 
 export const Projects = () => {
   const [selected, setSelected] = useState<string | null>(null);
+  const [peekState, setPeekState] = useState<{ index: number | null; offset: number }>({
+    index: 1,
+    offset: 72,
+  });
+
+  useEffect(() => {
+    let showTimer: ReturnType<typeof setTimeout>;
+    let hideTimer: ReturnType<typeof setTimeout>;
+
+    const cycle = () => {
+      const nextIndex = Math.floor(Math.random() * PROJECTS.length);
+      const nextOffset = 22 + Math.floor(Math.random() * 56);
+      setPeekState({ index: nextIndex, offset: nextOffset });
+
+      // Stay peeking for 2.6-4.0s, then hide for 1.0-2.0s before appearing on another card
+      hideTimer = setTimeout(() => {
+        setPeekState((prev) => ({ ...prev, index: null }));
+        showTimer = setTimeout(cycle, 1000 + Math.random() * 1000);
+      }, 2600 + Math.random() * 1400);
+    };
+
+    showTimer = setTimeout(cycle, 1400);
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+    };
+  }, []);
 
   useEffect(() => {
     if (selected) {
@@ -81,8 +109,9 @@ export const Projects = () => {
         else if (index === 5) borderRadius = '4px 4px 24px 4px';
 
         return (
-          <div key={project.id} className="grid-span-4 tablet-span-12">
-            <PixelCard variant="pink" speed={20} gap={6} noFocus={false} style={{ borderRadius }}>
+          <div key={project.id} className="grid-span-4 tablet-span-12" style={{ position: 'relative', zIndex: peekState.index === index ? 5 : 1 }}>
+            <PeekCat visible={peekState.index === index} offsetPercent={peekState.offset} />
+            <PixelCard variant="pink" speed={20} gap={6} noFocus={false} style={{ borderRadius, position: 'relative', zIndex: 1, background: 'var(--bg-primary)' }}>
             <motion.div
               style={{ padding: '24px', cursor: 'pointer', height: '100%' }}
               onClick={() => setSelected(project.id)}

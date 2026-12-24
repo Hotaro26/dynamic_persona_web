@@ -1,18 +1,41 @@
-import React, { useId } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { WalkingCat } from './WalkingCat';
+import { HoppingBird } from './HoppingBird';
+import { SleepingFox } from './SleepingFox';
+
+export type DividerCreature = 'cat' | 'bird' | 'fox';
 
 interface WavyDividerProps {
   maxWidth?: string;
+  creature?: DividerCreature;
 }
 
 /**
- * Animated seamless SVG sine-wave section divider.
+ * Animated seamless SVG sine-wave section divider with optional organic creature.
  */
-export const WavyDivider: React.FC<WavyDividerProps> = ({ maxWidth = 'var(--container-max)' }) => {
+export const WavyDivider: React.FC<WavyDividerProps> = ({
+  maxWidth = 'var(--container-max)',
+  creature,
+}) => {
   const patternId = `wave-${useId().replace(/:/g, '')}`;
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(800);
+
+  useEffect(() => {
+    if (!creature || !wrapperRef.current) return;
+    const el = wrapperRef.current;
+    const update = () => setWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [creature]);
 
   return (
     <div
+      ref={wrapperRef}
       style={{
+        position: 'relative',
         width: '100%',
         maxWidth,
         margin: '0 auto',
@@ -20,6 +43,9 @@ export const WavyDivider: React.FC<WavyDividerProps> = ({ maxWidth = 'var(--cont
         lineHeight: 0,
       }}
     >
+      {creature === 'cat' && <WalkingCat containerWidth={width} />}
+      {creature === 'bird' && <HoppingBird containerWidth={width} />}
+      {creature === 'fox' && <SleepingFox containerWidth={width} />}
       <svg
         width="100%"
         height="14"

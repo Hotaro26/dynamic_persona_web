@@ -14,7 +14,7 @@ const COLORS = [
 export const AccentPicker = () => {
   const [accent, setAccent] = useState(() => {
     const saved = localStorage.getItem('accent');
-    const isDark = localStorage.getItem('theme') === 'dark';
+    const isDark = (localStorage.getItem('theme') || 'dark') === 'dark';
     if (!isDark && saved?.toLowerCase() === '#ffffff') return '#495057';
     if (saved) return saved;
     return isDark ? '#ffffff' : '#495057';
