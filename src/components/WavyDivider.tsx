@@ -35,6 +35,7 @@ export const WavyDivider: React.FC<WavyDividerProps> = ({
   return (
     <div
       ref={wrapperRef}
+      className="wavy-divider-track"
       style={{
         position: 'relative',
         width: '100%',

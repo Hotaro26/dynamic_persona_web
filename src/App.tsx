@@ -7,10 +7,11 @@ import { WelcomePopup } from './components/WelcomePopup';
 import { LeftPopup } from './components/LeftPopup';
 import { ConfirmModal } from './components/ConfirmModal';
 import { LoadingScreen } from './components/LoadingScreen';
-import { Archive, Cat, User, Menu, X } from 'lucide-react';
+import { Archive, Scroll, User, Menu, X } from 'lucide-react';
 import { CatMenuPopup } from './components/CatMenuPopup';
 import { WavyDivider } from './components/WavyDivider';
 import { RoamingButterflies } from './components/RoamingButterflies';
+import { StickmanFight } from './components/StickmanFight';
 import { useRef } from 'react';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
@@ -53,6 +54,11 @@ function App() {
     if (saved !== null) return saved === 'true';
     return typeof window !== 'undefined' ? window.innerWidth > 768 : true;
   });
+  const [fightEnabled, setFightEnabled] = useState(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
+    const saved = localStorage.getItem('stickman-fight');
+    return saved !== null ? saved === 'true' : true;
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -82,6 +88,14 @@ function App() {
     setDinoEnabled((prev) => {
       const next = !prev;
       localStorage.setItem('fire-dino', String(next));
+      return next;
+    });
+  };
+
+  const toggleFight = () => {
+    setFightEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('stickman-fight', String(next));
       return next;
     });
   };
@@ -170,10 +184,12 @@ function App() {
         asciiMode={asciiMode}
         petsEnabled={petsEnabled}
         dinoEnabled={dinoEnabled}
+        fightEnabled={fightEnabled}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
         onToggleDino={toggleDino}
+        onToggleFight={toggleFight}
         scrollRef={scrollRef}
       />
       
@@ -247,9 +263,9 @@ function App() {
                   transition: 'color 0.2s ease',
                   padding: '8px'
                 }}
-                title="Sticker Controls"
+                title="Scroll Settings"
               >
-                <Cat size={20} />
+                <Scroll size={20} />
               </motion.button>
 
               <motion.button 
@@ -329,6 +345,7 @@ function App() {
 
       <main ref={mainRef} style={{ position: 'relative', zIndex: 1 }}>
         {petsEnabled && <RoamingButterflies containerRef={mainRef} isScrollOpen={isCatMenuOpen} scrollRef={scrollRef} />}
+        {fightEnabled && currentView === 'home' && <StickmanFight containerRef={mainRef} />}
         {currentView === 'home' ? (
           <>
             <Hero />
