@@ -101,9 +101,11 @@ interface CatMenuPopupProps {
   stickersEnabled: boolean;
   asciiMode: boolean;
   petsEnabled: boolean;
+  dinoEnabled: boolean;
   onToggleStickers: () => void;
   onToggleAsciiMode: () => void;
   onTogglePets: () => void;
+  onToggleDino: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -141,9 +143,11 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   stickersEnabled,
   asciiMode,
   petsEnabled,
+  dinoEnabled,
   onToggleStickers,
   onToggleAsciiMode,
   onTogglePets,
+  onToggleDino,
   scrollRef,
 }) => {
   const internalRef = React.useRef<HTMLDivElement>(null);
@@ -342,6 +346,30 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
               <span>PETS</span>
               <span style={{ color: petsEnabled ? theme.onColor : theme.offColor }}>
                 {petsEnabled ? '[ ON ]' : '[ OFF ]'}
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onToggleDino}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>DINOS</span>
+              <span style={{ color: dinoEnabled ? theme.onColor : theme.offColor }}>
+                {dinoEnabled ? '[ ON ]' : '[ OFF ]'}
               </span>
             </button>
 

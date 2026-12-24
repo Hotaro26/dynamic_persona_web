@@ -57,7 +57,7 @@ const PROJECTS = [
   }
 ];
 
-export const Projects = ({ petsEnabled = true }: { petsEnabled?: boolean }) => {
+export const Projects = ({ petsEnabled = true, dinoEnabled = true }: { petsEnabled?: boolean; dinoEnabled?: boolean }) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [peekState, setPeekState] = useState<{ index: number | null; offset: number }>({
     index: 1,
@@ -114,7 +114,7 @@ export const Projects = ({ petsEnabled = true }: { petsEnabled?: boolean }) => {
 
   return (
     <section ref={gridRef} className="technical-grid" style={{ paddingBottom: '64px', position: 'relative' }}>
-      {petsEnabled && (
+      {petsEnabled && dinoEnabled && (
         <FireDino
           gridRef={gridRef}
           projectCount={PROJECTS.length}

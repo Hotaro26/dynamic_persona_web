@@ -48,6 +48,11 @@ function App() {
   const [petsEnabled, setPetsEnabled] = useState(() => {
     return localStorage.getItem('animated-pets') !== 'false';
   });
+  const [dinoEnabled, setDinoEnabled] = useState(() => {
+    const saved = localStorage.getItem('fire-dino');
+    if (saved !== null) return saved === 'true';
+    return typeof window !== 'undefined' ? window.innerWidth > 768 : true;
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -69,6 +74,14 @@ function App() {
     setPetsEnabled((prev) => {
       const next = !prev;
       localStorage.setItem('animated-pets', String(next));
+      return next;
+    });
+  };
+
+  const toggleDino = () => {
+    setDinoEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('fire-dino', String(next));
       return next;
     });
   };
@@ -156,9 +169,11 @@ function App() {
         stickersEnabled={stickersEnabled}
         asciiMode={asciiMode}
         petsEnabled={petsEnabled}
+        dinoEnabled={dinoEnabled}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
+        onToggleDino={toggleDino}
         scrollRef={scrollRef}
       />
       
@@ -320,7 +335,7 @@ function App() {
             <WavyDivider creature={petsEnabled ? 'cat' : undefined} />
             <Skills />
             <WavyDivider creature={petsEnabled ? 'bird' : undefined} />
-            <Projects petsEnabled={petsEnabled} />
+            <Projects petsEnabled={petsEnabled} dinoEnabled={dinoEnabled} />
             <WavyDivider />
             <Experience />
             <WavyDivider creature={petsEnabled ? 'seal' : undefined} />
