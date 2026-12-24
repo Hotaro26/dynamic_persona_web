@@ -13,6 +13,20 @@ type DinoPhase = 'idle' | 'entering' | 'breathing' | 'leaving';
 
 const DINO_SPECIES: DinoSpecies[] = ['spino', 'brachio', 'stego', 'sky', 'rex'];
 
+function renderDinoLeg(x: number, topY: number, footX: number, footY: number, width: number, color: string, opacity = 1) {
+  const half = width * 0.5;
+  return (
+    <path
+      d={`M ${x - half} ${topY}
+          Q ${x - half + (footX - x) * 0.35} ${(topY + footY) * 0.5}, ${footX - half * 0.85} ${footY}
+          Q ${footX} ${footY + 2}, ${footX + half * 0.85} ${footY}
+          Q ${x + half + (footX - x) * 0.35} ${(topY + footY) * 0.5}, ${x + half} ${topY} Z`}
+      fill={color}
+      opacity={opacity}
+    />
+  );
+}
+
 function renderDinoBody(
   species: DinoSpecies,
   bob: number,
@@ -31,15 +45,9 @@ function renderDinoBody(
       mouthY: 16 + bob,
       body: (
         <>
-          {/* Dorsal sail */}
-          <path
-            d={`M 16 ${26 + bob} C 18 ${13 + bob}, 32 ${13 + bob}, 38 ${22 + bob} Z`}
-            fill={sage}
-          />
-          {/* Far legs */}
-          <rect x={20 + leg2 * 0.6} y={34 - leg2Lift + bob} width="5" height="10" rx="2" fill={tan} opacity="0.72" />
-          <rect x={34 + leg1 * 0.6} y={34 - leg1Lift + bob} width="5" height="10" rx="2" fill={tan} opacity="0.72" />
-          {/* Organic body + tail + neck */}
+          <path d={`M 16 ${26 + bob} C 18 ${13 + bob}, 32 ${13 + bob}, 38 ${22 + bob} Z`} fill={sage} />
+          {renderDinoLeg(21, 29 + bob, 21 + leg2 * 0.7, 43 - leg2Lift + bob, 5, tan, 0.7)}
+          {renderDinoLeg(33, 29 + bob, 33 + leg1 * 0.7, 43 - leg1Lift + bob, 5, tan, 0.7)}
           <path
             d={`M 3 ${32 + tailWag * 0.4 + bob}
                 C 10 ${28 + bob}, 16 ${22 + bob}, 27 ${21 + bob}
@@ -53,15 +61,12 @@ function renderDinoBody(
                 C 24 ${38.5 + bob}, 14 ${37 + bob}, 3 ${32 + tailWag * 0.4 + bob} Z`}
             fill={tan}
           />
-          {/* Near legs */}
-          <rect x={23 + leg1 * 0.7} y={34 - leg1Lift + bob} width="5.5" height="11" rx="2" fill={tan} />
-          <rect x={36 + leg2 * 0.7} y={34 - leg2Lift + bob} width="5.5" height="11" rx="2" fill={tan} />
-          {/* Cream polka dots */}
+          {renderDinoLeg(24, 30 + bob, 24 + leg1 * 0.75, 44 - leg1Lift + bob, 5.4, tan)}
+          {renderDinoLeg(35, 30 + bob, 35 + leg2 * 0.75, 44 - leg2Lift + bob, 5.4, tan)}
           <circle cx="22" cy={29 + bob} r="1.7" fill="#f7ebd9" opacity="0.85" />
           <circle cx="29" cy={26 + bob} r="1.5" fill="#f7ebd9" opacity="0.85" />
           <circle cx="34" cy={31 + bob} r="1.8" fill="#f7ebd9" opacity="0.85" />
           <circle cx="15" cy={32 + bob} r="1.3" fill="#f7ebd9" opacity="0.85" />
-          {/* Tiny arms */}
           <path d={`M 44 ${25 + bob} Q 48 ${25 + bob}, 50 ${26.5 + bob}`} stroke={tan} strokeWidth="2" strokeLinecap="round" />
           <circle cx="52" cy={12.8 + bob} r="1.1" fill="#2b1b0e" />
         </>
@@ -76,8 +81,8 @@ function renderDinoBody(
       mouthY: 11 + bob,
       body: (
         <>
-          <rect x={21 + leg2 * 0.6} y={34 - leg2Lift + bob} width="4.5" height="11" rx="2" fill={rust} opacity="0.72" />
-          <rect x={34 + leg1 * 0.6} y={34 - leg1Lift + bob} width="4.5" height="11" rx="2" fill={rust} opacity="0.72" />
+          {renderDinoLeg(21, 30 + bob, 21 + leg2 * 0.7, 44 - leg2Lift + bob, 4.6, rust, 0.7)}
+          {renderDinoLeg(33, 28 + bob, 33 + leg1 * 0.7, 44 - leg1Lift + bob, 4.6, rust, 0.7)}
           <path
             d={`M 2 ${38 + tailWag * 0.4 + bob}
                 C 10 ${35 + bob}, 17 ${26 + bob}, 27 ${23 + bob}
@@ -91,8 +96,8 @@ function renderDinoBody(
                 C 24 ${39 + bob}, 12 ${39.5 + bob}, 2 ${38 + tailWag * 0.4 + bob} Z`}
             fill={rust}
           />
-          <rect x={24 + leg1 * 0.7} y={34 - leg1Lift + bob} width="5" height="11" rx="2" fill={rust} />
-          <rect x={36 + leg2 * 0.7} y={34 - leg2Lift + bob} width="5" height="11" rx="2" fill={rust} />
+          {renderDinoLeg(24, 31 + bob, 24 + leg1 * 0.75, 44.5 - leg1Lift + bob, 5, rust)}
+          {renderDinoLeg(35, 29 + bob, 35 + leg2 * 0.75, 44.5 - leg2Lift + bob, 5, rust)}
           <circle cx="24" cy={28 + bob} r="1" fill="#fff3e6" opacity="0.85" />
           <circle cx="29" cy={26 + bob} r="0.9" fill="#fff3e6" opacity="0.85" />
           <circle cx="33" cy={29 + bob} r="1" fill="#fff3e6" opacity="0.85" />
@@ -110,7 +115,6 @@ function renderDinoBody(
       mouthY: 27 + bob,
       body: (
         <>
-          {/* Outlined back plates */}
           {[
             { x: 18, y: 21 },
             { x: 24, y: 17 },
@@ -125,8 +129,8 @@ function renderDinoBody(
               strokeWidth="1.2"
             />
           ))}
-          <rect x={20 + leg2 * 0.6} y={35 - leg2Lift + bob} width="5.5" height="9.5" rx="2" fill={cocoa} opacity="0.72" />
-          <rect x={35 + leg1 * 0.6} y={35 - leg1Lift + bob} width="5.5" height="9.5" rx="2" fill={cocoa} opacity="0.72" />
+          {renderDinoLeg(20, 30 + bob, 20 + leg2 * 0.7, 43.5 - leg2Lift + bob, 5.4, cocoa, 0.7)}
+          {renderDinoLeg(34, 29 + bob, 34 + leg1 * 0.7, 43.5 - leg1Lift + bob, 5.4, cocoa, 0.7)}
           <path
             d={`M 7 ${38 + tailWag * 0.4 + bob}
                 C 11 ${30 + bob}, 17 ${20 + bob}, 28 ${19.5 + bob}
@@ -139,8 +143,8 @@ function renderDinoBody(
                 C 10 ${37.5 + bob}, 8 ${39 + bob}, 7 ${38 + tailWag * 0.4 + bob} Z`}
             fill={cocoa}
           />
-          <rect x={23 + leg1 * 0.7} y={35 - leg1Lift + bob} width="6" height="10" rx="2" fill={cocoa} />
-          <rect x={37 + leg2 * 0.7} y={35 - leg2Lift + bob} width="6" height="10" rx="2" fill={cocoa} />
+          {renderDinoLeg(23, 31 + bob, 23 + leg1 * 0.75, 44 - leg1Lift + bob, 5.8, cocoa)}
+          {renderDinoLeg(36, 30 + bob, 36 + leg2 * 0.75, 44 - leg2Lift + bob, 5.8, cocoa)}
           <circle cx="25" cy={26 + bob} r="1" fill="#f7ebd9" opacity="0.8" />
           <circle cx="31" cy={25 + bob} r="1" fill="#f7ebd9" opacity="0.8" />
           <circle cx="35" cy={28 + bob} r="1" fill="#f7ebd9" opacity="0.8" />
@@ -158,11 +162,10 @@ function renderDinoBody(
       mouthY: 16 + bob,
       body: (
         <>
-          {/* Head crests */}
           <path d={`M 42 ${12 + bob} Q 37 ${9 + bob}, 36 ${11 + bob} Z`} fill={sage} />
           <path d={`M 43 ${15 + bob} Q 38 ${14 + bob}, 37 ${16 + bob} Z`} fill={sage} />
-          <rect x={20 + leg2 * 0.6} y={34 - leg2Lift + bob} width="5" height="10" rx="2" fill={sky} opacity="0.72" />
-          <rect x={34 + leg1 * 0.6} y={34 - leg1Lift + bob} width="5" height="10" rx="2" fill={sky} opacity="0.72" />
+          {renderDinoLeg(20, 30 + bob, 20 + leg2 * 0.7, 43.5 - leg2Lift + bob, 5, sky, 0.7)}
+          {renderDinoLeg(33, 29 + bob, 33 + leg1 * 0.7, 43.5 - leg1Lift + bob, 5, sky, 0.7)}
           <path
             d={`M 7 ${20 + tailWag * 0.5 + bob}
                 C 10 ${28 + bob}, 17 ${31 + bob}, 27 ${28 + bob}
@@ -176,15 +179,14 @@ function renderDinoBody(
                 C 14 ${37.5 + bob}, 8 ${31 + bob}, 7 ${20 + tailWag * 0.5 + bob} Z`}
             fill={sky}
           />
-          <rect x={22 + leg1 * 0.7} y={34 - leg1Lift + bob} width="5.5" height="10.5" rx="2" fill={sky} />
-          <rect x={35 + leg2 * 0.7} y={34 - leg2Lift + bob} width="5.5" height="10.5" rx="2" fill={sky} />
+          {renderDinoLeg(22, 31 + bob, 22 + leg1 * 0.75, 44 - leg1Lift + bob, 5.4, sky)}
+          {renderDinoLeg(35, 30 + bob, 35 + leg2 * 0.75, 44 - leg2Lift + bob, 5.4, sky)}
           <circle cx="48.5" cy={13.5 + bob} r="1.1" fill="#1b2b38" />
         </>
       ),
     };
   }
 
-  // 'rex' (cute upright tan dino)
   const tan = '#d9a97c';
   const sage = '#668572';
   return {
@@ -192,7 +194,6 @@ function renderDinoBody(
     mouthY: 16 + bob,
     body: (
       <>
-        {/* Outlined back spikes */}
         {[15, 21, 27].map((y, i) => (
           <path
             key={i}
@@ -202,7 +203,7 @@ function renderDinoBody(
             strokeWidth="1.1"
           />
         ))}
-        <rect x={26 + leg2 * 0.6} y={35 - leg2Lift + bob} width="5" height="10" rx="2" fill={tan} opacity="0.72" />
+        {renderDinoLeg(27, 31 + bob, 27 + leg2 * 0.7, 44 - leg2Lift + bob, 5, tan, 0.7)}
         <path
           d={`M 10 ${37 + tailWag * 0.4 + bob}
               C 17 ${34 + bob}, 23 ${28 + bob}, 25 ${19 + bob}
@@ -215,7 +216,7 @@ function renderDinoBody(
               C 25 ${39 + bob}, 16 ${39 + bob}, 10 ${37 + tailWag * 0.4 + bob} Z`}
           fill={tan}
         />
-        <rect x={31 + leg1 * 0.7} y={35 - leg1Lift + bob} width="5.5" height="10.5" rx="2" fill={tan} />
+        {renderDinoLeg(33, 31 + bob, 33 + leg1 * 0.75, 44.5 - leg1Lift + bob, 5.4, tan)}
         <path d={`M 39 ${24 + bob} Q 43 ${25 + bob}, 44 ${27 + bob}`} stroke="#7c522d" strokeWidth="1.4" strokeLinecap="round" fill="none" />
         <circle cx="44" cy={12 + bob} r="1.1" fill="#2b1b0e" />
       </>
