@@ -7,7 +7,6 @@ import { WelcomePopup } from './components/WelcomePopup';
 import { LeftPopup } from './components/LeftPopup';
 import { ConfirmModal } from './components/ConfirmModal';
 import { LoadingScreen } from './components/LoadingScreen';
-import { BootBatSwarm } from './components/BootBatSwarm';
 import {
   BootShredOverlay,
   CONCRETE_OPENING_EFFECTS,
@@ -136,7 +135,7 @@ function App() {
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [activeOpeningEffect, setActiveOpeningEffect] = useState<'bats' | BgRevealVariant | null>(null);
+  const [activeOpeningEffect, setActiveOpeningEffect] = useState<BgRevealVariant | null>(null);
   const [openingPreviewKey, setOpeningPreviewKey] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSupportPillOpen, setIsSupportPillOpen] = useState(false);
@@ -283,16 +282,10 @@ function App() {
                 setActiveOpeningEffect(null);
                 return;
               }
-              const pool = asciiMode
-                ? CONCRETE_OPENING_EFFECTS
-                : CONCRETE_OPENING_EFFECTS.filter((fx) => fx !== 'bats');
-              let chosen: 'bats' | BgRevealVariant =
+              const chosen: BgRevealVariant =
                 openingEffectStyle === 'random'
-                  ? pool[Math.floor(Math.random() * pool.length)]
+                  ? CONCRETE_OPENING_EFFECTS[Math.floor(Math.random() * CONCRETE_OPENING_EFFECTS.length)]
                   : openingEffectStyle;
-              if (chosen === 'bats' && !asciiMode) {
-                chosen = 'shred';
-              }
               setOpeningPreviewKey((k) => k + 1);
               setActiveOpeningEffect(chosen);
             }}
@@ -300,10 +293,7 @@ function App() {
         )}
       </AnimatePresence>
 
-      {!isLoading && activeOpeningEffect === 'bats' && (
-        <BootBatSwarm key={`bats-${openingPreviewKey}`} onComplete={() => setActiveOpeningEffect(null)} />
-      )}
-      {!isLoading && activeOpeningEffect && activeOpeningEffect !== 'bats' && (
+      {!isLoading && activeOpeningEffect && (
         <BootShredOverlay
           key={`${activeOpeningEffect}-${openingPreviewKey}`}
           variant={activeOpeningEffect}

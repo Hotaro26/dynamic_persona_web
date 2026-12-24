@@ -2,7 +2,6 @@ import React, { useLayoutEffect, useRef } from 'react';
 
 export type BgRevealVariant =
   | 'shred'
-  | 'smoke'
   | 'fire'
   | 'glitch'
   | 'curtain'
@@ -14,12 +13,10 @@ export type BgRevealVariant =
   | 'blackhole'
   | 'tornado';
 
-export type OpeningEffectStyle = 'bats' | BgRevealVariant | 'random' | 'off';
+export type OpeningEffectStyle = BgRevealVariant | 'random' | 'off';
 
 export const OPENING_EFFECT_STYLES: OpeningEffectStyle[] = [
-  'bats',
   'shred',
-  'smoke',
   'fire',
   'glitch',
   'curtain',
@@ -34,10 +31,8 @@ export const OPENING_EFFECT_STYLES: OpeningEffectStyle[] = [
   'off',
 ];
 
-export const CONCRETE_OPENING_EFFECTS: ('bats' | BgRevealVariant)[] = [
-  'bats',
+export const CONCRETE_OPENING_EFFECTS: BgRevealVariant[] = [
   'shred',
-  'smoke',
   'fire',
   'glitch',
   'curtain',
@@ -78,7 +73,6 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
 /**
  * Full-screen canvas opening effect supporting multiple solid-background reveal styles:
  * - shred: slices into vertical strips that alternate sliding/tilting away
- * - smoke: dissolves into billowing smoke clouds & drifting ash
  * - fire: burns away with a glowing flame front & rising embers
  * - glitch: fractures into horizontal scan-slices that jitter and snap away
  * - curtain: splits down the center with an accent seam and slides apart
@@ -173,40 +167,7 @@ export const BootShredOverlay: React.FC<BootShredOverlayProps> = ({
       }
     }
 
-    // 2. Smoke puffs
-    const smokePuffs: {
-      x: number;
-      y: number;
-      r: number;
-      vx: number;
-      vy: number;
-      delay: number;
-      life: number;
-      duration: number;
-      seed: number;
-    }[] = [];
-
-    if (variant === 'smoke') {
-      const count = width < 640 ? 65 : 115;
-      for (let i = 0; i < count; i++) {
-        const col = Math.random();
-        const row = Math.random();
-        const delay = (1 - row) * 0.55 + Math.random() * 0.25;
-        smokePuffs.push({
-          x: col * width,
-          y: row * height,
-          r: (width < 640 ? 55 : 90) + Math.random() * 110,
-          vx: (Math.random() - 0.5) * 95,
-          vy: -(90 + Math.random() * 150),
-          delay,
-          life: 0,
-          duration: 1.05 + Math.random() * 0.65,
-          seed: Math.random() * Math.PI * 2,
-        });
-      }
-    }
-
-    // 3. Fire embers
+    // 2. Fire embers
     const fireEmbers: {
       x: number;
       y: number;
@@ -401,69 +362,6 @@ export const BootShredOverlay: React.FC<BootShredOverlayProps> = ({
           ctx.restore();
         }
         if (anyAlive) rafId = requestAnimationFrame(tick);
-        else onCompleteRef.current();
-        return;
-      }
-
-      if (variant === 'smoke') {
-        const totalDur = 2.05;
-        const bgFade = 1 - smoothstep(0.75, 1.35, elapsed);
-
-        if (bgFade > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = bgFade;
-          ctx.fillStyle = bgColor;
-          ctx.fillRect(0, 0, width, height);
-
-          ctx.globalCompositeOperation = 'destination-out';
-          for (let i = 0; i < smokePuffs.length; i++) {
-            const p = smokePuffs[i];
-            if (elapsed < p.delay) continue;
-            const t = Math.min(1, (elapsed - p.delay) / (p.duration * 0.85));
-            const holeR = p.r * easeOutCubic(t) * 1.35;
-            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, holeR);
-            grad.addColorStop(0, 'rgba(0,0,0,1)');
-            grad.addColorStop(0.65, 'rgba(0,0,0,0.75)');
-            grad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, holeR, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        const smokeRgb = isDark ? '185, 190, 200' : '90, 95, 105';
-        let anySmoke = elapsed < totalDur;
-
-        for (let i = 0; i < smokePuffs.length; i++) {
-          const p = smokePuffs[i];
-          if (elapsed < p.delay) {
-            anySmoke = true;
-            continue;
-          }
-          p.life += dt;
-          const t = Math.min(1, p.life / p.duration);
-          if (t < 1) anySmoke = true;
-
-          p.x += (p.vx + Math.sin(elapsed * 2.5 + p.seed) * 35) * dt;
-          p.y += p.vy * dt;
-
-          const curR = p.r * (0.55 + easeOutCubic(t) * 0.95);
-          const alpha = smoothstep(0, 0.2, t) * (1 - smoothstep(0.42, 1, t)) * 0.42;
-          if (alpha <= 0.008) continue;
-
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, curR);
-          grad.addColorStop(0, `rgba(${smokeRgb}, ${alpha})`);
-          grad.addColorStop(0.55, `rgba(${smokeRgb}, ${alpha * 0.5})`);
-          grad.addColorStop(1, `rgba(${smokeRgb}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, curR, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (anySmoke) rafId = requestAnimationFrame(tick);
         else onCompleteRef.current();
         return;
       }
@@ -699,31 +597,32 @@ export const BootShredOverlay: React.FC<BootShredOverlayProps> = ({
       }
 
       if (variant === 'iris') {
-        const dur = 1.05;
+        const dur = 1.1;
         if (elapsed >= dur) {
           onCompleteRef.current();
           return;
         }
-        const p = easeInOutCubic(elapsed / dur);
-        const maxR = Math.hypot(width / 2, height / 2) * 1.05;
-        const r = p * maxR;
+        const t = elapsed / dur;
+        const p = easeInOutCubic(t);
+        const maxR = Math.hypot(width / 2, height / 2) * 1.06;
+        const r = Math.max(0.5, p * maxR);
 
+        // Solid background with circular portal cutout using evenodd (reliable across all browsers)
         ctx.save();
         ctx.fillStyle = bgColor;
-        ctx.fillRect(0, 0, width, height);
-        ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
+        ctx.rect(0, 0, width, height);
         ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fill('evenodd');
         ctx.restore();
 
         // Glowing accent portal ring
         ctx.save();
         ctx.strokeStyle = accentColor;
-        ctx.globalAlpha = (1 - smoothstep(0.75, 1, elapsed / dur)) * 0.85;
-        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = (1 - smoothstep(0.75, 1, t)) * 0.9;
+        ctx.lineWidth = 3;
         ctx.shadowColor = accentColor;
-        ctx.shadowBlur = 16;
+        ctx.shadowBlur = 18;
         ctx.beginPath();
         ctx.arc(width / 2, height / 2, r, 0, Math.PI * 2);
         ctx.stroke();
@@ -787,25 +686,26 @@ export const BootShredOverlay: React.FC<BootShredOverlayProps> = ({
         const cy = height / 2;
         const maxR = Math.hypot(cx, cy) * 1.1;
 
-        // Solid background shrinks into the gravitational event horizon, then expands open
-        // First 0.35: singularity forms & pulls bg inward; 0.35..1.0: void expands to reveal web
-        const voidR = t < 0.28 ? easeOutCubic(t / 0.28) * 58 : 58 + easeInCubic((t - 0.28) / 0.72) * maxR;
+        // First 0.30: singularity forms at center; 0.30..1.0: event horizon expands to reveal web
+        const voidR =
+          t < 0.3
+            ? Math.max(2, easeOutCubic(t / 0.3) * 68)
+            : 68 + easeInCubic((t - 0.3) / 0.7) * maxR;
         const bgAlpha = 1 - smoothstep(0.75, 1, t);
 
         if (bgAlpha > 0.01) {
           ctx.save();
           ctx.globalAlpha = bgAlpha;
           ctx.fillStyle = bgColor;
-          ctx.fillRect(0, 0, width, height);
-          ctx.globalCompositeOperation = 'destination-out';
           ctx.beginPath();
+          ctx.rect(0, 0, width, height);
           ctx.arc(cx, cy, voidR, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fill('evenodd');
           ctx.restore();
         }
 
         // Swirling accretion ring & inward-spiraling particles
-        const ringAlpha = smoothstep(0, 0.12, t) * (1 - smoothstep(0.72, 1, t));
+        const ringAlpha = smoothstep(0, 0.1, t) * (1 - smoothstep(0.72, 1, t));
         ctx.save();
         ctx.globalAlpha = ringAlpha;
         ctx.strokeStyle = accentColor;
