@@ -7,6 +7,14 @@ import { WelcomePopup } from './components/WelcomePopup';
 import { LeftPopup } from './components/LeftPopup';
 import { ConfirmModal } from './components/ConfirmModal';
 import { LoadingScreen } from './components/LoadingScreen';
+import { BootBatSwarm } from './components/BootBatSwarm';
+import {
+  BootShredOverlay,
+  CONCRETE_OPENING_EFFECTS,
+  OPENING_EFFECT_STYLES,
+  type BgRevealVariant,
+  type OpeningEffectStyle,
+} from './components/BootShredOverlay';
 import { Archive, Scroll, User, Menu, X } from 'lucide-react';
 import { CatMenuPopup } from './components/CatMenuPopup';
 import { WavyDivider } from './components/WavyDivider';
@@ -121,9 +129,15 @@ function App() {
     const saved = localStorage.getItem('dialog-anim-style') as DialogAnimStyle | null;
     return saved && DIALOG_ANIM_STYLES.includes(saved) ? saved : 'random';
   });
+  const [openingEffectStyle, setOpeningEffectStyle] = useState<OpeningEffectStyle>(() => {
+    const saved = localStorage.getItem('opening-fx') as OpeningEffectStyle | null;
+    return saved && OPENING_EFFECT_STYLES.includes(saved) ? saved : 'random';
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [activeOpeningEffect, setActiveOpeningEffect] = useState<'bats' | BgRevealVariant | null>(null);
+  const [openingPreviewKey, setOpeningPreviewKey] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSupportPillOpen, setIsSupportPillOpen] = useState(false);
   const [isLastFmPillOpen, setIsLastFmPillOpen] = useState(false);
@@ -224,6 +238,19 @@ function App() {
     localStorage.setItem('dialog-anim-style', next);
   };
 
+  const cycleOpeningEffectStyle = () => {
+    const idx = OPENING_EFFECT_STYLES.indexOf(openingEffectStyle);
+    const next = OPENING_EFFECT_STYLES[(idx + 1) % OPENING_EFFECT_STYLES.length];
+    setOpeningEffectStyle(next);
+    localStorage.setItem('opening-fx', next);
+    if (next === 'off') {
+      setActiveOpeningEffect(null);
+    } else if (next !== 'random') {
+      setOpeningPreviewKey((k) => k + 1);
+      setActiveOpeningEffect(next);
+    }
+  };
+
   useEffect(() => {
     preloadLastFmTrack();
 
@@ -246,33 +273,52 @@ function App() {
   return (
     <>
       <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen key="loading" asciiMode={asciiMode} onComplete={() => setIsLoading(false)} />}
+        {isLoading && (
+          <LoadingScreen
+            key="loading"
+            asciiMode={asciiMode}
+            onComplete={() => {
+              setIsLoading(false);
+              if (openingEffectStyle === 'off') {
+                setActiveOpeningEffect(null);
+                return;
+              }
+              const pool = asciiMode
+                ? CONCRETE_OPENING_EFFECTS
+                : CONCRETE_OPENING_EFFECTS.filter((fx) => fx !== 'bats');
+              let chosen: 'bats' | BgRevealVariant =
+                openingEffectStyle === 'random'
+                  ? pool[Math.floor(Math.random() * pool.length)]
+                  : openingEffectStyle;
+              if (chosen === 'bats' && !asciiMode) {
+                chosen = 'shred';
+              }
+              setOpeningPreviewKey((k) => k + 1);
+              setActiveOpeningEffect(chosen);
+            }}
+          />
+        )}
       </AnimatePresence>
+
+      {!isLoading && activeOpeningEffect === 'bats' && (
+        <BootBatSwarm key={`bats-${openingPreviewKey}`} onComplete={() => setActiveOpeningEffect(null)} />
+      )}
+      {!isLoading && activeOpeningEffect && activeOpeningEffect !== 'bats' && (
+        <BootShredOverlay
+          key={`${activeOpeningEffect}-${openingPreviewKey}`}
+          variant={activeOpeningEffect}
+          onComplete={() => setActiveOpeningEffect(null)}
+        />
+      )}
 
       {!isLoading && (
         <motion.div
           key="main-app"
-          initial={{ opacity: 0 }}
+          initial={{ opacity: activeOpeningEffect ? 1 : 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: activeOpeningEffect ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
           style={{ background: 'var(--bg-primary)', minHeight: '100vh', transition: 'background-color 0.3s ease', position: 'relative' }}
         >
-          {/* Opening scanline reveal sweep */}
-          <motion.div
-            initial={{ top: '0%', opacity: 0.85 }}
-            animate={{ top: '100%', opacity: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            style={{
-              position: 'fixed',
-              left: 0,
-              right: 0,
-              height: '2px',
-              background: 'linear-gradient(90deg, transparent, var(--accent), transparent)',
-              boxShadow: '0 0 18px var(--accent)',
-              zIndex: 9998,
-              pointerEvents: 'none',
-            }}
-          />
       {terminalEnabled && (
         <div style={{ 
           position: 'fixed', 
@@ -338,6 +384,7 @@ function App() {
         asciiAnimEnabled={asciiAnimEnabled}
         asciiAnimStyle={asciiAnimStyle}
         dialogAnimStyle={dialogAnimStyle}
+        openingEffectStyle={openingEffectStyle}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
@@ -350,6 +397,7 @@ function App() {
         onToggleAsciiAnim={toggleAsciiAnim}
         onCycleAsciiAnimStyle={cycleAsciiAnimStyle}
         onCycleDialogAnimStyle={cycleDialogAnimStyle}
+        onCycleOpeningEffectStyle={cycleOpeningEffectStyle}
         scrollRef={scrollRef}
       />
       

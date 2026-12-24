@@ -4,6 +4,7 @@ import type { SakuraFlavourSetting } from './SakuraBranches';
 import type { MeadowFlavourSetting } from './FooterMeadow';
 import type { AsciiAnimStyle } from './AsciiSticker';
 import type { DialogAnimStyle } from './TuiDialog';
+import type { OpeningEffectStyle } from './BootShredOverlay';
 
 export type ScrollFlavourId = 'parchment' | 'bamboo' | 'sakura' | 'midnight' | 'crimson';
 export type ScrollFlavourSetting = 'random' | ScrollFlavourId;
@@ -114,6 +115,7 @@ interface CatMenuPopupProps {
   asciiAnimEnabled: boolean;
   asciiAnimStyle: AsciiAnimStyle;
   dialogAnimStyle: DialogAnimStyle;
+  openingEffectStyle: OpeningEffectStyle;
   onToggleStickers: () => void;
   onToggleAsciiMode: () => void;
   onTogglePets: () => void;
@@ -126,6 +128,7 @@ interface CatMenuPopupProps {
   onToggleAsciiAnim: () => void;
   onCycleAsciiAnimStyle: () => void;
   onCycleDialogAnimStyle: () => void;
+  onCycleOpeningEffectStyle: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -172,6 +175,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   asciiAnimEnabled,
   asciiAnimStyle,
   dialogAnimStyle,
+  openingEffectStyle,
   onToggleStickers,
   onToggleAsciiMode,
   onTogglePets,
@@ -184,6 +188,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   onToggleAsciiAnim,
   onCycleAsciiAnimStyle,
   onCycleDialogAnimStyle,
+  onCycleOpeningEffectStyle,
   scrollRef,
 }) => {
   const internalRef = React.useRef<HTMLDivElement>(null);
@@ -440,6 +445,30 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
               <span>DIALOG_FX</span>
               <span style={{ color: theme.muted }}>
                 [{dialogAnimStyle.toUpperCase()}]
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onCycleOpeningEffectStyle}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>OPEN_FX</span>
+              <span style={{ color: theme.muted }}>
+                [{openingEffectStyle.toUpperCase()}]
               </span>
             </button>
 

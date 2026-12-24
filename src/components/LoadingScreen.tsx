@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 import confirmSticker from '../assets/confirm-sticker.png';
@@ -65,6 +65,9 @@ export const LoadingScreen = ({ onComplete, asciiMode = true }: { onComplete: ()
   const [cursorVisible, setCursorVisible] = useState(true);
 
   const [backgroundLogs, setBackgroundLogs] = useState<string[]>([]);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+  const hasCompletedRef = useRef(false);
 
 
   useEffect(() => {
@@ -99,12 +102,19 @@ export const LoadingScreen = ({ onComplete, asciiMode = true }: { onComplete: ()
       })
     );
 
+    let cancelled = false;
     Promise.all([loadImages, minLoadTime]).then(() => {
       setTimeout(() => {
-        onComplete();
+        if (cancelled || hasCompletedRef.current) return;
+        hasCompletedRef.current = true;
+        onCompleteRef.current();
       }, 500);
     });
-  }, [onComplete]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Typing effect
   useEffect(() => {
