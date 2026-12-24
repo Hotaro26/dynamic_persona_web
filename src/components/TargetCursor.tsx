@@ -68,6 +68,18 @@ const TargetCursor = ({
     let activeTarget: HTMLElement | null = null;
     let currentLeaveHandler: (() => void) | null = null;
     let resumeTimeout: ReturnType<typeof setTimeout> | null = null;
+    const pointerPos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    const updateTargetCorners = (target: HTMLElement) => {
+      const rect = target.getBoundingClientRect();
+      const { borderWidth, cornerSize } = constants;
+      targetCornerPositionsRef.current = [
+        { x: rect.left - borderWidth, y: rect.top - borderWidth },
+        { x: rect.right + borderWidth - cornerSize, y: rect.top - borderWidth },
+        { x: rect.right + borderWidth - cornerSize, y: rect.bottom + borderWidth - cornerSize },
+        { x: rect.left - borderWidth, y: rect.bottom + borderWidth - cornerSize }
+      ];
+    };
 
     const cleanupTarget = (target: HTMLElement) => {
       if (currentLeaveHandler) {
@@ -95,7 +107,19 @@ const TargetCursor = ({
     createSpinTimeline();
 
     const tickerFn = () => {
-      if (!targetCornerPositionsRef.current || !cursorRef.current || !cornersRef.current) {
+      if (!cursorRef.current || !cornersRef.current) {
+        return;
+      }
+
+      if (activeTarget) {
+        if (!activeTarget.isConnected) {
+          currentLeaveHandler?.();
+          return;
+        }
+        updateTargetCorners(activeTarget);
+      }
+
+      if (!targetCornerPositionsRef.current) {
         return;
       }
 
@@ -116,7 +140,7 @@ const TargetCursor = ({
         const finalX = currentX + (targetX - currentX) * strength;
         const finalY = currentY + (targetY - currentY) * strength;
 
-        const duration = strength >= 0.99 ? (parallaxOn ? 0.2 : 0) : 0.05;
+        const duration = strength >= 0.99 ? (parallaxOn ? 0.08 : 0) : 0.04;
 
         gsap.to(corner, {
           x: finalX,
@@ -128,21 +152,35 @@ const TargetCursor = ({
       });
     };
 
-    const moveHandler = (e: MouseEvent) => moveCursor(e.clientX, e.clientY);
+    const moveHandler = (e: MouseEvent) => {
+      pointerPos.x = e.clientX;
+      pointerPos.y = e.clientY;
+      moveCursor(e.clientX, e.clientY);
+    };
     window.addEventListener('mousemove', moveHandler);
 
+    const findTargetFromElement = (el: Element | null): HTMLElement | null => {
+      if (!el) return null;
+      const match = el.closest(targetSelector);
+      return match instanceof HTMLElement ? match : null;
+    };
+
     const scrollHandler = () => {
-      if (!activeTarget || !cursorRef.current) return;
-      const mouseX = gsap.getProperty(cursorRef.current, 'x') as number;
-      const mouseY = gsap.getProperty(cursorRef.current, 'y') as number;
-      const elementUnderMouse = document.elementFromPoint(mouseX, mouseY);
-      const isStillOverTarget =
-        elementUnderMouse &&
-        (elementUnderMouse === activeTarget || (elementUnderMouse as HTMLElement).closest(targetSelector) === activeTarget);
-      if (!isStillOverTarget) {
-        if (currentLeaveHandler) {
-          currentLeaveHandler();
-        }
+      if (!cursorRef.current) return;
+      const elementUnderMouse = document.elementFromPoint(pointerPos.x, pointerPos.y);
+      const nextTarget = findTargetFromElement(elementUnderMouse);
+
+      if (activeTarget && nextTarget === activeTarget) {
+        updateTargetCorners(activeTarget);
+        return;
+      }
+
+      if (activeTarget && nextTarget !== activeTarget) {
+        currentLeaveHandler?.();
+      }
+
+      if (nextTarget && nextTarget !== activeTarget) {
+        lockTarget(nextTarget);
       }
     };
     window.addEventListener('scroll', scrollHandler, { passive: true });
@@ -162,19 +200,8 @@ const TargetCursor = ({
     window.addEventListener('mousedown', mouseDownHandler);
     window.addEventListener('mouseup', mouseUpHandler);
 
-    const enterHandler = (e: MouseEvent) => {
-      const directTarget = e.target as HTMLElement;
-      let target: HTMLElement | null = null;
-      let current: HTMLElement | null = directTarget;
-      while (current && current !== document.body) {
-        if (current.matches(targetSelector)) {
-          target = current;
-          break;
-        }
-        current = current.parentElement;
-      }
-
-      if (!target || !cursorRef.current || !cornersRef.current) return;
+    const lockTarget = (target: HTMLElement) => {
+      if (!cursorRef.current || !cornersRef.current) return;
       if (activeTarget === target) return;
       if (activeTarget) {
         cleanupTarget(activeTarget);
@@ -192,17 +219,9 @@ const TargetCursor = ({
       spinTl.current?.pause();
       gsap.set(cursorRef.current, { rotation: 0 });
 
-      const rect = target.getBoundingClientRect();
-      const { borderWidth, cornerSize } = constants;
+      updateTargetCorners(target);
       const cursorX = gsap.getProperty(cursorRef.current, 'x') as number;
       const cursorY = gsap.getProperty(cursorRef.current, 'y') as number;
-
-      targetCornerPositionsRef.current = [
-        { x: rect.left - borderWidth, y: rect.top - borderWidth },
-        { x: rect.right + borderWidth - cornerSize, y: rect.top - borderWidth },
-        { x: rect.right + borderWidth - cornerSize, y: rect.bottom + borderWidth - cornerSize },
-        { x: rect.left - borderWidth, y: rect.bottom + borderWidth - cornerSize }
-      ];
 
       isActiveRef.current = true;
       gsap.ticker.add(tickerFn);
@@ -282,6 +301,13 @@ const TargetCursor = ({
 
       currentLeaveHandler = leaveHandler;
       target.addEventListener('mouseleave', leaveHandler);
+    };
+
+    const enterHandler = (e: MouseEvent) => {
+      const target = findTargetFromElement(e.target as Element | null);
+      if (target) {
+        lockTarget(target);
+      }
     };
 
     window.addEventListener('mouseover', enterHandler, { passive: true });
