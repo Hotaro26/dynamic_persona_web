@@ -12,6 +12,13 @@ import { CatMenuPopup } from './components/CatMenuPopup';
 import { WavyDivider } from './components/WavyDivider';
 import { RoamingButterflies } from './components/RoamingButterflies';
 import { StickmanFight } from './components/StickmanFight';
+import {
+  SakuraBranches,
+  SAKURA_FLAVOUR_CYCLE,
+  SAKURA_FLAVOUR_IDS,
+  type SakuraFlavourId,
+  type SakuraFlavourSetting,
+} from './components/SakuraBranches';
 import { useRef } from 'react';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
@@ -59,6 +66,24 @@ function App() {
     const saved = localStorage.getItem('stickman-fight');
     return saved !== null ? saved === 'true' : true;
   });
+  const [sakuraEnabled, setSakuraEnabled] = useState(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
+    return localStorage.getItem('sakura-branches') !== 'false';
+  });
+  const [sakuraFlavourSetting, setSakuraFlavourSetting] = useState<SakuraFlavourSetting>(() => {
+    const saved = localStorage.getItem('sakura-flavour') as SakuraFlavourSetting | null;
+    return saved && SAKURA_FLAVOUR_CYCLE.includes(saved) ? saved : 'snow';
+  });
+  const [activeSakuraFlavour, setActiveSakuraFlavour] = useState<SakuraFlavourId>(() => {
+    const saved = localStorage.getItem('sakura-flavour') as SakuraFlavourSetting | null;
+    if (saved === 'random') {
+      return SAKURA_FLAVOUR_IDS[Math.floor(Math.random() * SAKURA_FLAVOUR_IDS.length)];
+    }
+    if (saved && SAKURA_FLAVOUR_IDS.includes(saved)) {
+      return saved;
+    }
+    return 'snow';
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -98,6 +123,26 @@ function App() {
       localStorage.setItem('stickman-fight', String(next));
       return next;
     });
+  };
+
+  const toggleSakura = () => {
+    setSakuraEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('sakura-branches', String(next));
+      return next;
+    });
+  };
+
+  const cycleSakuraFlavour = () => {
+    const idx = SAKURA_FLAVOUR_CYCLE.indexOf(sakuraFlavourSetting);
+    const next = SAKURA_FLAVOUR_CYCLE[(idx + 1) % SAKURA_FLAVOUR_CYCLE.length];
+    setSakuraFlavourSetting(next);
+    localStorage.setItem('sakura-flavour', next);
+    if (next === 'random') {
+      setActiveSakuraFlavour(SAKURA_FLAVOUR_IDS[Math.floor(Math.random() * SAKURA_FLAVOUR_IDS.length)]);
+    } else {
+      setActiveSakuraFlavour(next);
+    }
   };
 
   useEffect(() => {
@@ -157,6 +202,7 @@ function App() {
       <ScrollToTop />
       <SupportPill onOpenChange={setIsSupportPillOpen} />
       <LastFmPill onOpenChange={setIsLastFmPillOpen} />
+      {sakuraEnabled && <SakuraBranches flavour={activeSakuraFlavour} />}
       {stickersEnabled && <WelcomePopup asciiMode={asciiMode} />}
       {stickersEnabled && currentView === 'home' && <LeftPopup isHidden={isSupportPillOpen || isLastFmPillOpen} asciiMode={asciiMode} />}
       <AboutPrompt 
@@ -185,11 +231,15 @@ function App() {
         petsEnabled={petsEnabled}
         dinoEnabled={dinoEnabled}
         fightEnabled={fightEnabled}
+        sakuraEnabled={sakuraEnabled}
+        sakuraFlavourSetting={sakuraFlavourSetting}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
         onToggleDino={toggleDino}
         onToggleFight={toggleFight}
+        onToggleSakura={toggleSakura}
+        onCycleSakuraFlavour={cycleSakuraFlavour}
         scrollRef={scrollRef}
       />
       

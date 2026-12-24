@@ -142,6 +142,7 @@ export const LastFmPill = ({ onOpenChange }: { onOpenChange?: (isOpen: boolean) 
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            className="pill-popup"
             initial={{ opacity: 0, x: -20, scale: 0.95 }}
             animate={{ opacity: 1, x: 24, scale: 1 }}
             exit={{ opacity: 0, x: -20, scale: 0.95 }}

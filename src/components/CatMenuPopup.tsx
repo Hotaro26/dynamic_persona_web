@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import type { SakuraFlavourSetting } from './SakuraBranches';
 
 export type ScrollFlavourId = 'parchment' | 'bamboo' | 'sakura' | 'midnight' | 'crimson';
 export type ScrollFlavourSetting = 'random' | ScrollFlavourId;
@@ -103,11 +104,15 @@ interface CatMenuPopupProps {
   petsEnabled: boolean;
   dinoEnabled: boolean;
   fightEnabled: boolean;
+  sakuraEnabled: boolean;
+  sakuraFlavourSetting: SakuraFlavourSetting;
   onToggleStickers: () => void;
   onToggleAsciiMode: () => void;
   onTogglePets: () => void;
   onToggleDino: () => void;
   onToggleFight: () => void;
+  onToggleSakura: () => void;
+  onCycleSakuraFlavour: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -147,15 +152,22 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   petsEnabled,
   dinoEnabled,
   fightEnabled,
+  sakuraEnabled,
+  sakuraFlavourSetting,
   onToggleStickers,
   onToggleAsciiMode,
   onTogglePets,
   onToggleDino,
   onToggleFight,
+  onToggleSakura,
+  onCycleSakuraFlavour,
   scrollRef,
 }) => {
   const internalRef = React.useRef<HTMLDivElement>(null);
   const activeRef = scrollRef ?? internalRef;
+  const onCloseRef = React.useRef(onClose);
+  onCloseRef.current = onClose;
+
   const [pos, setPos] = useState({ left: '50%', top: '28%' });
   const [flavourSetting, setFlavourSetting] = useState<ScrollFlavourSetting>(() => {
     const saved = localStorage.getItem('scroll-flavour') as ScrollFlavourSetting | null;
@@ -163,10 +175,10 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   });
   const [activeFlavour, setActiveFlavour] = useState<ScrollFlavourId>('parchment');
 
+  // Randomize position and flavour ONLY when the scroll opens
   useEffect(() => {
     if (!isOpen) return;
 
-    // Pick flavour (random by default, or locked flavour)
     if (flavourSetting === 'random') {
       const next = FLAVOUR_IDS[Math.floor(Math.random() * FLAVOUR_IDS.length)];
       setActiveFlavour(next);
@@ -177,7 +189,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const scrollW = 268;
-    const scrollH = 290;
+    const scrollH = 340;
     const minX = 16;
     const maxX = Math.max(minX, vw - scrollW - 16);
     const minY = 96;
@@ -186,14 +198,20 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
     const randX = Math.round(window.scrollX + minX + Math.random() * (maxX - minX));
     const randY = Math.round(window.scrollY + minY + Math.random() * (maxY - minY));
     setPos({ left: `${randX}px`, top: `${randY}px` });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
+
+  // Outside click and Escape listeners
+  useEffect(() => {
+    if (!isOpen) return;
 
     const handlePointerDown = (e: MouseEvent) => {
       if (activeRef.current && !activeRef.current.contains(e.target as Node)) {
-        onClose();
+        onCloseRef.current();
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
 
     const id = setTimeout(() => {
@@ -205,7 +223,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
       document.removeEventListener('mousedown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose, activeRef]);
+  }, [isOpen, activeRef]);
 
   const cycleFlavour = () => {
     const idx = FLAVOUR_CYCLE.indexOf(flavourSetting);
@@ -226,6 +244,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
       {isOpen && (
         <motion.div
           ref={activeRef}
+          className="cat-scroll-popup"
           drag
           dragMomentum={false}
           dragElastic={0.05}
@@ -252,7 +271,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
           <ScrollRoller theme={theme} idPrefix={`top-${activeFlavour}`} />
 
           <div
-            className="pixel-font"
+            className="pixel-font cat-scroll-body"
             style={{
               width: '220px',
               background: theme.paperBg,
@@ -398,6 +417,54 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
               <span>FIGHT</span>
               <span style={{ color: fightEnabled ? theme.onColor : theme.offColor }}>
                 {fightEnabled ? '[ ON ]' : '[ OFF ]'}
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onToggleSakura}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>SAKURA</span>
+              <span style={{ color: sakuraEnabled ? theme.onColor : theme.offColor }}>
+                {sakuraEnabled ? '[ ON ]' : '[ OFF ]'}
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onCycleSakuraFlavour}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>BRANCH</span>
+              <span style={{ color: theme.muted }}>
+                [{sakuraFlavourSetting.toUpperCase()}]
               </span>
             </button>
 

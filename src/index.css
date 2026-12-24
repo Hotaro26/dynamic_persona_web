@@ -103,6 +103,25 @@ section h2.mono {
   color: color-mix(in srgb, var(--accent) 75%, var(--text-muted)) !important;
 }
 
+[data-theme='light'] .border-box,
+[data-theme='light'] .pixel-card,
+[data-theme='light'] .pc-card,
+[data-theme='light'] .contact-card-container,
+[data-theme='light'] .confirm-modal,
+[data-theme='light'] .blog-modal,
+[data-theme='light'] .project-modal,
+[data-theme='light'] .tui-dialog,
+[data-theme='light'] .cat-scroll-body,
+[data-theme='light'] .pill-popup,
+[data-theme='light'] .cursor-target {
+  box-shadow: none !important;
+}
+
+[data-theme='light'] .cat-scroll-popup,
+[data-theme='light'] .confirm-img {
+  filter: none !important;
+}
+
 .hover-text-accent {
   transition: color 0.2s ease;
 }
