@@ -6,8 +6,12 @@ import { SiSubstack } from 'react-icons/si';
 import { useState, useEffect } from 'react';
 import contactSticker from '../assets/contact-sticker.png';
 import contactSticker2 from '../assets/contact-sticker-2.png';
+import { AsciiSticker } from '../components/AsciiSticker';
+import { TuiDialog } from '../components/TuiDialog';
+import type { AsciiStickerKey } from '../data/asciiStickers';
 
 const STICKERS = [contactSticker, contactSticker2];
+const ASCII_KEYS: AsciiStickerKey[] = ['contact1', 'contact2'];
 
 const THOUGHTS = [
   "Oh look, a visitor. Don't be shy, the email button won't bite.",
@@ -18,7 +22,7 @@ const THOUGHTS = [
   "If you click that Pinterest link, you might find some hidden gems!"
 ];
 
-export const Contact = () => {
+export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickersEnabled?: boolean; asciiMode?: boolean }) => {
   const [copied, setCopied] = useState(false);
   const [copiedAlt, setCopiedAlt] = useState(false);
   const [showExtraLinks, setShowExtraLinks] = useState(false);
@@ -106,48 +110,65 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
             zIndex: 1,
             width: '100%'
           }}>
-            <div className="contact-image-wrapper" style={{ flex: '1 1 320px', minWidth: '300px', display: 'flex', justifyContent: 'center', position: 'relative' }}>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`dialog-${currentThoughtIndex}`}
-                  initial={{ opacity: 0, y: 10, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.9 }}
-                  transition={{ type: 'spring', stiffness: 200, delay: 0.8 }}
-                  className="mono contact-dialog-box"
-                  style={{
-                    position: 'absolute',
-                    background: 'var(--bg-secondary)',
-                    color: 'var(--text-primary)',
-                    padding: '12px 16px',
-                    borderRadius: '24px 24px 0px 24px',
-                    border: '1px solid var(--border-subtle)',
-                    borderRight: '3px solid var(--accent)',
-                    fontSize: '10px',
-                    fontStyle: 'italic',
-                    lineHeight: 1.5,
-                    maxWidth: '160px',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
-                    zIndex: 10,
-                    pointerEvents: 'none'
-                  }}
-                >
-                  {THOUGHTS[currentThoughtIndex]}
-                </motion.div>
-              </AnimatePresence>
-              <AnimatePresence mode="wait">
-                <motion.img 
-                  key={currentImageIndex}
-                  src={STICKERS[currentImageIndex]} 
-                  alt="Contact" 
-                  initial={{ filter: 'grayscale(100%)', opacity: 0, scale: 0.9 }}
-                  animate={{ filter: 'grayscale(100%)', opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  style={{ width: '100%', maxWidth: '320px', objectFit: 'contain', cursor: 'default' }}
-                  transition={{ type: 'spring', stiffness: 300, filter: { duration: 0.3 } }}
-                />
-              </AnimatePresence>
-            </div>
+            {stickersEnabled && (
+              <div className="contact-image-wrapper" style={{ flex: '1 1 320px', minWidth: '300px', display: 'flex', justifyContent: 'center', position: 'relative' }}>
+                <AnimatePresence mode="wait">
+                  <TuiDialog
+                    key={`dialog-${currentThoughtIndex}`}
+                    asciiMode={asciiMode}
+                    tail="right"
+                    initial={{ opacity: 0, y: 10, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -10, scale: 0.9 }}
+                    transition={{ type: 'spring', stiffness: 200, delay: 0.8 }}
+                    className="contact-dialog-box"
+                    bubbleStyle={{
+                      position: 'absolute',
+                      background: 'var(--bg-secondary)',
+                      color: 'var(--text-primary)',
+                      padding: '12px 16px',
+                      borderRadius: '24px 24px 0px 24px',
+                      border: '1px solid var(--border-subtle)',
+                      borderRight: '3px solid var(--accent)',
+                      fontSize: '10px',
+                      fontStyle: 'italic',
+                      lineHeight: 1.5,
+                      maxWidth: '160px',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+                      zIndex: 10,
+                      pointerEvents: 'none'
+                    }}
+                  >
+                    {THOUGHTS[currentThoughtIndex]}
+                  </TuiDialog>
+                </AnimatePresence>
+                <AnimatePresence mode="wait">
+                  {asciiMode ? (
+                    <AsciiSticker
+                      key={`ascii-${currentImageIndex}`}
+                      artKey={ASCII_KEYS[currentImageIndex]}
+                      targetWidth={320}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ type: 'spring', stiffness: 300 }}
+                      style={{ cursor: 'default' }}
+                    />
+                  ) : (
+                    <motion.img 
+                      key={currentImageIndex}
+                      src={STICKERS[currentImageIndex]} 
+                      alt="Contact" 
+                      initial={{ filter: 'grayscale(100%)', opacity: 0, scale: 0.9 }}
+                      animate={{ filter: 'grayscale(100%)', opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      style={{ width: '100%', maxWidth: '320px', objectFit: 'contain', cursor: 'default' }}
+                      transition={{ type: 'spring', stiffness: 300, filter: { duration: 0.3 } }}
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
 
             <div style={{ flex: '2 1 400px', minWidth: '320px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
               <h3 style={{ marginBottom: '16px', fontSize: 'clamp(2rem, 6vw, 3rem)', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>

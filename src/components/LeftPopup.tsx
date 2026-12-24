@@ -3,8 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import sticker1 from '../assets/left-sticker-1.png';
 import sticker2 from '../assets/left-sticker-2.png';
 import sticker3 from '../assets/left-sticker-3.png';
+import { AsciiSticker } from './AsciiSticker';
+import { TuiDialog } from './TuiDialog';
+import type { AsciiStickerKey } from '../data/asciiStickers';
 
 const STICKERS = [sticker1, sticker2, sticker3];
+const ASCII_KEYS: AsciiStickerKey[] = ['left1', 'left2', 'left3'];
 
 const FACTS = [
   "I'm just hanging out on the left side. Don't mind me.",
@@ -12,7 +16,7 @@ const FACTS = [
   "Keep scrolling... the best parts are at the bottom."
 ];
 
-export const LeftPopup = ({ isHidden = false }: { isHidden?: boolean }) => {
+export const LeftPopup = ({ isHidden = false, asciiMode = true }: { isHidden?: boolean; asciiMode?: boolean }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -43,31 +47,46 @@ export const LeftPopup = ({ isHidden = false }: { isHidden?: boolean }) => {
         >
           
           <AnimatePresence mode="wait">
-            <motion.img 
-              key={currentIndex}
-              src={STICKERS[currentIndex]} 
-              alt="Left Guide Character" 
-              initial={{ y: 300, opacity: 0, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
-              animate={{ y: 0, opacity: 1, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
-              exit={{ y: 300, opacity: 0 }}
-              whileHover={{ scale: 1.05, filter: 'grayscale(0%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
-              transition={{ type: 'spring', damping: 20, stiffness: 100, filter: { duration: 0.3 } }}
-              style={{
-                width: '260px',
-                objectFit: 'contain',
-                pointerEvents: 'auto',
-                cursor: 'pointer'
-              }}
-            />
+            {asciiMode ? (
+              <AsciiSticker
+                key={`ascii-${currentIndex}`}
+                artKey={ASCII_KEYS[currentIndex]}
+                targetWidth={260}
+                initial={{ y: 300, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 300, opacity: 0 }}
+                whileHover={{ scale: 1.04, color: 'var(--accent)' }}
+                transition={{ type: 'spring', damping: 20, stiffness: 100 }}
+                style={{ paddingBottom: '4px' }}
+              />
+            ) : (
+              <motion.img 
+                key={currentIndex}
+                src={STICKERS[currentIndex]} 
+                alt="Left Guide Character" 
+                initial={{ y: 300, opacity: 0, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
+                animate={{ y: 0, opacity: 1, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
+                exit={{ y: 300, opacity: 0 }}
+                whileHover={{ scale: 1.05, filter: 'grayscale(0%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
+                transition={{ type: 'spring', damping: 20, stiffness: 100, filter: { duration: 0.3 } }}
+                style={{
+                  width: '260px',
+                  objectFit: 'contain',
+                  pointerEvents: 'auto',
+                  cursor: 'pointer'
+                }}
+              />
+            )}
           </AnimatePresence>
 
-          <motion.div
+          <TuiDialog
+            asciiMode={asciiMode}
+            tail="left"
             initial={{ opacity: 0, scale: 0.8, y: 50 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
             transition={{ type: 'spring', stiffness: 200, delay: 0.5 }}
-            className="mono"
-            style={{
+            bubbleStyle={{
               position: 'relative',
               left: '-60px',
               bottom: '160px',
@@ -97,7 +116,7 @@ export const LeftPopup = ({ isHidden = false }: { isHidden?: boolean }) => {
                 {FACTS[currentIndex]}
               </motion.div>
             </AnimatePresence>
-          </motion.div>
+          </TuiDialog>
 
         </motion.div>
       )}

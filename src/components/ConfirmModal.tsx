@@ -1,13 +1,15 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import confirmSticker from '../assets/confirm-sticker.png';
+import { AsciiSticker } from './AsciiSticker';
 
 interface ConfirmModalProps {
   isOpen: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  asciiMode?: boolean;
 }
 
-export const ConfirmModal = ({ isOpen, onConfirm, onCancel }: ConfirmModalProps) => {
+export const ConfirmModal = ({ isOpen, onConfirm, onCancel, asciiMode = true }: ConfirmModalProps) => {
   return (
     <AnimatePresence>
       {isOpen && (
@@ -52,23 +54,42 @@ export const ConfirmModal = ({ isOpen, onConfirm, onCancel }: ConfirmModalProps)
             }}
           >
             {/* Character popping out from the left side */}
-            <motion.img
-              className="confirm-img"
-              src={confirmSticker}
-              alt="Confirm Character"
-              initial={{ x: -40, opacity: 0, y: '-50%' }}
-              animate={{ x: -100, opacity: 1, y: '-50%' }}
-              exit={{ x: -40, opacity: 0, y: '-50%' }}
-              transition={{ type: 'spring', delay: 0.2, damping: 15 }}
-              style={{
-                position: 'absolute',
-                left: '0px',
-                top: '50%',
-                width: '130px',
-                zIndex: -1,
-                filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.3)) grayscale(100%)'
-              }}
-            />
+            {asciiMode ? (
+              <AsciiSticker
+                className="confirm-img"
+                artKey="confirm"
+                targetWidth={130}
+                initial={{ x: -40, opacity: 0, y: '-50%' }}
+                animate={{ x: -100, opacity: 1, y: '-50%' }}
+                exit={{ x: -40, opacity: 0, y: '-50%' }}
+                transition={{ type: 'spring', delay: 0.2, damping: 15 }}
+                style={{
+                  position: 'absolute',
+                  left: '0px',
+                  top: '50%',
+                  zIndex: -1,
+                  pointerEvents: 'none',
+                }}
+              />
+            ) : (
+              <motion.img
+                className="confirm-img"
+                src={confirmSticker}
+                alt="Confirm Character"
+                initial={{ x: -40, opacity: 0, y: '-50%' }}
+                animate={{ x: -100, opacity: 1, y: '-50%' }}
+                exit={{ x: -40, opacity: 0, y: '-50%' }}
+                transition={{ type: 'spring', delay: 0.2, damping: 15 }}
+                style={{
+                  position: 'absolute',
+                  left: '0px',
+                  top: '50%',
+                  width: '130px',
+                  zIndex: -1,
+                  filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.3)) grayscale(100%)'
+                }}
+              />
+            )}
             
             <div className="mono" style={{ color: 'var(--accent)', fontSize: '12px' }}>
               [ SYSTEM_CONFIRMATION ]

@@ -16,6 +16,7 @@
   
   --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --pixel: 'Pixelify Sans', sans-serif;
 
   --grid-unit: 8px;
   --container-max: 1200px;
@@ -76,6 +77,14 @@ h1, h2, h3, h4 {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+}
+
+p {
+  font-family: var(--pixel);
+}
+
+.pixel-font {
+  font-family: var(--pixel);
 }
 
 .mono {

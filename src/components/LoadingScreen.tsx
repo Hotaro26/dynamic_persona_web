@@ -11,6 +11,7 @@ import leftSticker2 from '../assets/left-sticker-2.png';
 import leftSticker3 from '../assets/left-sticker-3.png';
 import popupSticker from '../assets/popup-sticker.png';
 import loadingSticker from '../assets/loading-sticker.png';
+import { AsciiSticker } from './AsciiSticker';
 import kofiQrCode from '../assets/kofi_qr_code.png';
 
 const ASSETS_TO_PRELOAD = [
@@ -56,7 +57,7 @@ const ASCII_TEXT = `WELCOME                 TO               THE
  |_| |_|\\___/ |_/_/   \\_\\_| \\_\\\\___/
                                        VERSE`;
 
-export const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
+export const LoadingScreen = ({ onComplete, asciiMode = true }: { onComplete: () => void; asciiMode?: boolean }) => {
   const [progress, setProgress] = useState(0);
   const [isDark, setIsDark] = useState(true);
   const [displayedText, setDisplayedText] = useState('');
@@ -168,26 +169,45 @@ export const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         color: textColor
       }}
     >
-      <motion.img 
-        className="loading-sticker"
-        src={loadingSticker}
-        alt="Loading Character"
-        initial={{ x: -50, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        style={{
-          position: 'absolute',
-          left: '0px',
-          bottom: '0px',
-          height: '80vh',
-          minHeight: '550px',
-          objectFit: 'contain',
-          objectPosition: 'bottom left',
-          filter: isDark ? 'grayscale(100%)' : 'grayscale(100%) contrast(1.2)',
-          zIndex: 1,
-          pointerEvents: 'none'
-        }}
-      />
+      {asciiMode ? (
+        <AsciiSticker
+          className="loading-sticker"
+          artKey="loading"
+          targetHeight="max(550px, 80vh)"
+          initial={{ x: -50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          style={{
+            position: 'absolute',
+            left: '16px',
+            bottom: '8px',
+            color: textColor,
+            zIndex: 1,
+            pointerEvents: 'none',
+          }}
+        />
+      ) : (
+        <motion.img 
+          className="loading-sticker"
+          src={loadingSticker}
+          alt="Loading Character"
+          initial={{ x: -50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          style={{
+            position: 'absolute',
+            left: '0px',
+            bottom: '0px',
+            height: '80vh',
+            minHeight: '550px',
+            objectFit: 'contain',
+            objectPosition: 'bottom left',
+            filter: isDark ? 'grayscale(100%)' : 'grayscale(100%) contrast(1.2)',
+            zIndex: 1,
+            pointerEvents: 'none'
+          }}
+        />
+      )}
 
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center', zIndex: 2 }}>
         <div style={{

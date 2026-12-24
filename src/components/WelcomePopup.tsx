@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import popupSticker from '../assets/popup-sticker.png';
+import { AsciiSticker } from './AsciiSticker';
+import { TuiDialog } from './TuiDialog';
 
 const FACTS = [
   "Welcome! Take a look around and explore my projects.",
   "Bye bye! Leaving you to explore."
 ];
 
-export const WelcomePopup = () => {
+export const WelcomePopup = ({ asciiMode = true }: { asciiMode?: boolean }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [currentFactIndex, setCurrentFactIndex] = useState(0);
 
@@ -28,16 +30,18 @@ export const WelcomePopup = () => {
       {isVisible && (
         <div style={{ position: 'fixed', bottom: '0px', right: '40px', zIndex: 90, display: 'flex', alignItems: 'flex-end', pointerEvents: 'none' }}>
           
-          <motion.div
+          <TuiDialog
+            asciiMode={asciiMode}
+            tail="right"
             initial={{ opacity: 0, scale: 0.8, y: 50 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            transition={{ type: 'spring', stiffness: 200, delay: 0.5 }}
-            className="mono"
-            style={{
+            transition={{ type: 'spring', stiffness: 200, delay: 0 }}
+            bubbleStyle={{
               position: 'relative',
               right: '-60px',
-              bottom: '160px',
+              bottom: '240px',
+              zIndex: 10,
               background: 'var(--bg-secondary)',
               color: 'var(--text-primary)',
               padding: '16px',
@@ -63,23 +67,36 @@ export const WelcomePopup = () => {
                 {FACTS[currentFactIndex]}
               </motion.div>
             </AnimatePresence>
-          </motion.div>
+          </TuiDialog>
 
-          <motion.img 
-            src={popupSticker} 
-            alt="Guide Character" 
-            initial={{ y: 300, opacity: 0, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
-            animate={{ y: 0, opacity: 1, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
-            exit={{ y: 300, opacity: 0 }}
-            whileHover={{ scale: 1.05, filter: 'grayscale(0%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
-            transition={{ type: 'spring', damping: 20, stiffness: 100, filter: { duration: 0.3 } }}
-            style={{
-              width: '260px',
-              objectFit: 'contain',
-              pointerEvents: 'auto',
-              cursor: 'pointer'
-            }}
-          />
+          {asciiMode ? (
+            <AsciiSticker
+              artKey="popup"
+              targetWidth={260}
+              initial={{ y: 300, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 300, opacity: 0 }}
+              whileHover={{ scale: 1.04, color: 'var(--accent)' }}
+              transition={{ type: 'spring', damping: 20, stiffness: 100 }}
+              style={{ paddingBottom: '4px' }}
+            />
+          ) : (
+            <motion.img 
+              src={popupSticker} 
+              alt="Guide Character" 
+              initial={{ y: 300, opacity: 0, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
+              animate={{ y: 0, opacity: 1, filter: 'grayscale(100%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
+              exit={{ y: 300, opacity: 0 }}
+              whileHover={{ scale: 1.05, filter: 'grayscale(0%) drop-shadow(0 -10px 20px rgba(0,0,0,0.2))' }}
+              transition={{ type: 'spring', damping: 20, stiffness: 100, filter: { duration: 0.3 } }}
+              style={{
+                width: '260px',
+                objectFit: 'contain',
+                pointerEvents: 'auto',
+                cursor: 'pointer'
+              }}
+            />
+          )}
         </div>
       )}
     </AnimatePresence>

@@ -8,8 +8,10 @@ import rehypeRaw from 'rehype-raw';
 import { fetchLatestBlogs, fetchPostContent } from '../services/BlogService';
 import type { BlogPost } from '../services/BlogService';
 import archiveSticker from '../assets/contact-sticker-3.png';
+import { AsciiSticker } from '../components/AsciiSticker';
+import { TuiDialog } from '../components/TuiDialog';
 
-export const Blogs = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => void, stickersEnabled?: boolean }) => {
+export const Blogs = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { onGoHome?: () => void, stickersEnabled?: boolean, asciiMode?: boolean }) => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [selected, setSelected] = useState<BlogPost | null>(null);
   const [content, setContent] = useState<string>('');
@@ -48,12 +50,13 @@ export const Blogs = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
               exit={{ opacity: 0, y: 50 }}
               style={{ display: 'flex', alignItems: 'flex-end', gap: '24px' }}
             >
-              <motion.div
+              <TuiDialog
+                asciiMode={asciiMode}
+                tail="left"
                 initial={{ opacity: 0, y: 20, scale: 0.8 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ type: 'spring', stiffness: 200, delay: 1.5 }}
-                className="mono"
-                style={{
+                bubbleStyle={{
                   position: 'absolute',
                   bottom: '220px',
                   left: '150px',
@@ -72,22 +75,34 @@ export const Blogs = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
                 }}
               >
                 Fascinating reading, I know. But when you're done digging up the past, the home button is right there.
-              </motion.div>
+              </TuiDialog>
               
-              <motion.img 
-                src={archiveSticker} 
-                alt="Archive Character" 
-                initial={{ opacity: 0, x: -50, filter: 'grayscale(100%)' }}
-                animate={{ opacity: 1, x: 0, filter: 'grayscale(100%)' }}
-                transition={{ type: 'spring', stiffness: 200, delay: 0.2, filter: { duration: 0.3 } }}
-                whileHover={{ scale: 1.05, rotate: 2, filter: 'grayscale(0%)' }}
-                style={{
-                  width: '280px',
-                  objectFit: 'contain',
-                  pointerEvents: 'auto',
-                  cursor: 'pointer'
-                }}
-              />
+              {asciiMode ? (
+                <AsciiSticker
+                  artKey="contact3"
+                  targetWidth={280}
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
+                  whileHover={{ scale: 1.04, rotate: 2, color: 'var(--accent)' }}
+                  style={{ paddingBottom: '4px' }}
+                />
+              ) : (
+                <motion.img 
+                  src={archiveSticker} 
+                  alt="Archive Character" 
+                  initial={{ opacity: 0, x: -50, filter: 'grayscale(100%)' }}
+                  animate={{ opacity: 1, x: 0, filter: 'grayscale(100%)' }}
+                  transition={{ type: 'spring', stiffness: 200, delay: 0.2, filter: { duration: 0.3 } }}
+                  whileHover={{ scale: 1.05, rotate: 2, filter: 'grayscale(0%)' }}
+                  style={{
+                    width: '280px',
+                    objectFit: 'contain',
+                    pointerEvents: 'auto',
+                    cursor: 'pointer'
+                  }}
+                />
+              )}
             </motion.div>
           )}
         </AnimatePresence>

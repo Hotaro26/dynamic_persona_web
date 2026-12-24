@@ -7,7 +7,7 @@ import { WelcomePopup } from './components/WelcomePopup';
 import { LeftPopup } from './components/LeftPopup';
 import { ConfirmModal } from './components/ConfirmModal';
 import { LoadingScreen } from './components/LoadingScreen';
-import { Archive, ImageOff, Image, User, Menu, X } from 'lucide-react';
+import { Archive, Cat, Binary, User, Menu, X } from 'lucide-react';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
@@ -34,6 +34,9 @@ function App() {
   const [stickersEnabled, setStickersEnabled] = useState(() => {
     return typeof window !== 'undefined' ? window.innerWidth > 768 : true;
   });
+  const [asciiMode, setAsciiMode] = useState(() => {
+    return localStorage.getItem('ascii-stickers') !== 'false';
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -45,6 +48,14 @@ function App() {
     } else {
       setStickersEnabled(true);
     }
+  };
+
+  const toggleAsciiMode = () => {
+    setAsciiMode((prev) => {
+      const next = !prev;
+      localStorage.setItem('ascii-stickers', String(next));
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -67,7 +78,7 @@ function App() {
   return (
     <>
       <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen key="loading" onComplete={() => setIsLoading(false)} />}
+        {isLoading && <LoadingScreen key="loading" asciiMode={asciiMode} onComplete={() => setIsLoading(false)} />}
       </AnimatePresence>
 
       {!isLoading && (
@@ -101,11 +112,12 @@ function App() {
       />
       <ScrollToTop />
       <SupportPill onOpenChange={setIsSupportPillOpen} />
-      {stickersEnabled && <WelcomePopup />}
-      {stickersEnabled && currentView === 'home' && <LeftPopup isHidden={isSupportPillOpen} />}
+      {stickersEnabled && <WelcomePopup asciiMode={asciiMode} />}
+      {stickersEnabled && currentView === 'home' && <LeftPopup isHidden={isSupportPillOpen} asciiMode={asciiMode} />}
       <AboutPrompt 
         currentView={currentView}
         stickersEnabled={stickersEnabled}
+        asciiMode={asciiMode}
         onExplore={() => {
           setCurrentView('about');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -113,6 +125,7 @@ function App() {
       />
       <ConfirmModal 
         isOpen={isConfirmModalOpen} 
+        asciiMode={asciiMode}
         onConfirm={() => {
           setStickersEnabled(false);
           setIsConfirmModalOpen(false);
@@ -176,6 +189,33 @@ function App() {
             <ThemeToggle />
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <motion.button 
+                onClick={toggleAsciiMode}
+                whileHover={{ scale: 1.08, color: 'var(--accent)' }}
+                whileTap={{ scale: 0.94 }}
+                className="cursor-target mono"
+                style={{
+                  background: 'transparent',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: '100px',
+                  color: asciiMode ? 'var(--accent)' : 'var(--text-muted)',
+                  borderColor: asciiMode ? 'var(--accent)' : 'var(--border-subtle)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  transition: 'color 0.2s ease, border-color 0.2s ease',
+                  padding: '6px 10px',
+                  fontSize: '11px',
+                  fontWeight: 600
+                }}
+                title={asciiMode ? "Switch Characters to Images" : "Switch Characters to ASCII Art"}
+              >
+                <Binary size={15} />
+                <span className="hide-mobile">{asciiMode ? 'ASCII' : 'IMG'}</span>
+              </motion.button>
+
+              <motion.button 
                 onClick={toggleStickers}
                 whileHover={{ scale: 1.1, color: 'var(--accent)' }}
                 className="cursor-target"
@@ -192,7 +232,7 @@ function App() {
                 }}
                 title={stickersEnabled ? "Disable Characters" : "Enable Characters"}
               >
-                {stickersEnabled ? <ImageOff size={20} /> : <Image size={20} />}
+                <Cat size={20} />
               </motion.button>
 
               <motion.button 
@@ -277,12 +317,13 @@ function App() {
             <Skills />
             <Projects />
             <Experience />
-            <Contact />
+            <Contact stickersEnabled={stickersEnabled} asciiMode={asciiMode} />
           </>
         ) : currentView === 'about' ? (
           <div style={{ paddingTop: '64px', minHeight: '60vh' }}>
             <About 
               stickersEnabled={stickersEnabled}
+              asciiMode={asciiMode}
               onGoHome={() => {
                 setCurrentView('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -293,6 +334,7 @@ function App() {
           <div style={{ paddingTop: '64px', minHeight: '60vh' }}>
             <Blogs 
               stickersEnabled={stickersEnabled}
+              asciiMode={asciiMode}
               onGoHome={() => {
                 setCurrentView('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });

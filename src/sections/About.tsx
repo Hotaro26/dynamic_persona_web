@@ -7,8 +7,10 @@ import ProfileCard from '../components/ProfileCard';
 import avatarImg from '../assets/avatar.png';
 import miniAvatarImg from '../assets/left-sticker-1.png';
 import iconPattern from '../assets/iconpattern.png';
+import { AsciiSticker } from '../components/AsciiSticker';
+import { TuiDialog } from '../components/TuiDialog';
 
-export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => void, stickersEnabled?: boolean }) => {
+export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { onGoHome?: () => void, stickersEnabled?: boolean, asciiMode?: boolean }) => {
   const [currentTab, setCurrentTab] = useState<'profile' | 'specs' | 'hobbies'>('profile');
   const [thoughtIndex, setThoughtIndex] = useState(0);
 
@@ -39,12 +41,13 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
               exit={{ opacity: 0, y: 50 }}
               style={{ display: 'flex', alignItems: 'flex-end', gap: '24px' }}
             >
-              <motion.div
+              <TuiDialog
+                asciiMode={asciiMode}
+                tail="left"
                 initial={{ opacity: 0, y: 20, scale: 0.8 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ type: 'spring', stiffness: 200, delay: 1.2 }}
-                className="mono"
-                style={{
+                bubbleStyle={{
                   position: 'absolute',
                   bottom: '220px',
                   left: '150px',
@@ -64,22 +67,34 @@ export const About = ({ onGoHome, stickersEnabled = true }: { onGoHome?: () => v
                 }}
               >
                 {THOUGHTS[thoughtIndex]}
-              </motion.div>
+              </TuiDialog>
               
-              <motion.img 
-                src={aboutSticker} 
-                alt="About Character" 
-                initial={{ opacity: 0, x: -50, filter: 'grayscale(100%)' }}
-                animate={{ opacity: 1, x: 0, filter: 'grayscale(100%)' }}
-                transition={{ type: 'spring', stiffness: 200, delay: 0.2, filter: { duration: 0.3 } }}
-                whileHover={{ scale: 1.05, rotate: -2, filter: 'grayscale(0%)' }}
-                style={{
-                  width: '280px',
-                  objectFit: 'contain',
-                  pointerEvents: 'auto',
-                  cursor: 'pointer'
-                }}
-              />
+              {asciiMode ? (
+                <AsciiSticker
+                  artKey="left3"
+                  targetWidth={280}
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
+                  whileHover={{ scale: 1.04, rotate: -2, color: 'var(--accent)' }}
+                  style={{ paddingBottom: '4px' }}
+                />
+              ) : (
+                <motion.img 
+                  src={aboutSticker} 
+                  alt="About Character" 
+                  initial={{ opacity: 0, x: -50, filter: 'grayscale(100%)' }}
+                  animate={{ opacity: 1, x: 0, filter: 'grayscale(100%)' }}
+                  transition={{ type: 'spring', stiffness: 200, delay: 0.2, filter: { duration: 0.3 } }}
+                  whileHover={{ scale: 1.05, rotate: -2, filter: 'grayscale(0%)' }}
+                  style={{
+                    width: '280px',
+                    objectFit: 'contain',
+                    pointerEvents: 'auto',
+                    cursor: 'pointer'
+                  }}
+                />
+              )}
             </motion.div>
           )}
         </AnimatePresence>
