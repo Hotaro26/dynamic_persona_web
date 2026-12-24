@@ -92,8 +92,7 @@ function App() {
     return 'snow';
   });
   const [meadowEnabled, setMeadowEnabled] = useState(() => {
-    if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
-    return localStorage.getItem('footer-meadow') !== 'false';
+    return localStorage.getItem('footer-meadow') === 'true';
   });
   const [meadowFlavourSetting, setMeadowFlavourSetting] = useState<MeadowFlavourSetting>(() => {
     const saved = localStorage.getItem('meadow-flavour') as MeadowFlavourSetting | null;
