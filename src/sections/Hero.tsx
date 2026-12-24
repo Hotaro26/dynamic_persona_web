@@ -16,8 +16,8 @@ export const Hero = () => {
   }, []);
 
   return (
-    <section className="technical-grid" style={{ paddingTop: '10vh', borderBottom: '1px solid var(--border-subtle)' }}>
-      <div className="grid-span-8 tablet-span-12">
+    <section className="technical-grid" style={{ paddingTop: '10vh' }}>
+      <div className="grid-span-12 tablet-span-12">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -59,26 +59,6 @@ export const Hero = () => {
             Exploring cross-platform dev, productivity tools, and system-level customization.
           </p>
         </motion.div>
-      </div>
-      
-      <div className="grid-span-4 tablet-span-12" style={{ display: 'flex', flexDirection: 'column', gap: '16px', justifyContent: 'center' }}>
-        <div className="hero-info-grid">
-          {[
-            { label: 'STATUS', value: 'ACTIVE_ON_SYSTEM' },
-            { label: 'LOCATION', value: 'IST [UTC+05:30]' },
-            { label: 'FOCUS', value: 'CROSS_PLATFORM_DEV' }
-          ].map((item) => (
-            <motion.div 
-              key={item.label}
-              whileHover={{ x: -4, borderColor: 'var(--accent)', background: 'var(--bg-secondary)' }}
-              className="border-box mono" 
-              style={{ fontSize: '11px', cursor: 'default' }}
-            >
-              <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>{item.label}</div>
-              <div className="hover-text-accent" style={{ transition: 'color 0.2s' }}>{item.value}</div>
-            </motion.div>
-          ))}
-        </div>
       </div>
 
       <style>{`

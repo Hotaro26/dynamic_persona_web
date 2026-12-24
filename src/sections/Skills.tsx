@@ -10,7 +10,7 @@ const SKILLS = [
 
 export const Skills = () => {
   return (
-    <section className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '64px' }}>
+    <section className="technical-grid" style={{ paddingBottom: '64px' }}>
       <div style={{ gridColumn: '1 / span 12', marginBottom: '32px' }}>
         <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 01: TECHNICAL_FOCUS ]</h2>
       </div>

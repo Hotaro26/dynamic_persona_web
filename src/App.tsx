@@ -7,7 +7,9 @@ import { WelcomePopup } from './components/WelcomePopup';
 import { LeftPopup } from './components/LeftPopup';
 import { ConfirmModal } from './components/ConfirmModal';
 import { LoadingScreen } from './components/LoadingScreen';
-import { Archive, Cat, Binary, User, Menu, X } from 'lucide-react';
+import { Archive, Cat, User, Menu, X } from 'lucide-react';
+import { CatMenuPopup } from './components/CatMenuPopup';
+import { WavyDivider } from './components/WavyDivider';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
@@ -38,17 +40,10 @@ function App() {
     return localStorage.getItem('ascii-stickers') !== 'false';
   });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
+  const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSupportPillOpen, setIsSupportPillOpen] = useState(false);
-
-  const toggleStickers = () => {
-    if (stickersEnabled) {
-      setIsConfirmModalOpen(true);
-    } else {
-      setStickersEnabled(true);
-    }
-  };
 
   const toggleAsciiMode = () => {
     setAsciiMode((prev) => {
@@ -188,52 +183,36 @@ function App() {
             <AccentPicker />
             <ThemeToggle />
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <motion.button 
-                onClick={toggleAsciiMode}
-                whileHover={{ scale: 1.08, color: 'var(--accent)' }}
-                whileTap={{ scale: 0.94 }}
-                className="cursor-target mono"
-                style={{
-                  background: 'transparent',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: '100px',
-                  color: asciiMode ? 'var(--accent)' : 'var(--text-muted)',
-                  borderColor: asciiMode ? 'var(--accent)' : 'var(--border-subtle)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s ease, border-color 0.2s ease',
-                  padding: '6px 10px',
-                  fontSize: '11px',
-                  fontWeight: 600
-                }}
-                title={asciiMode ? "Switch Characters to Images" : "Switch Characters to ASCII Art"}
-              >
-                <Binary size={15} />
-                <span className="hide-mobile">{asciiMode ? 'ASCII' : 'IMG'}</span>
-              </motion.button>
+              <div style={{ position: 'relative' }}>
+                <motion.button 
+                  onClick={() => setIsCatMenuOpen((prev) => !prev)}
+                  whileHover={{ scale: 1.1, color: 'var(--accent)' }}
+                  className="cursor-target"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: isCatMenuOpen ? 'var(--accent)' : (stickersEnabled ? 'var(--text-primary)' : 'var(--text-muted)'),
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                    transition: 'color 0.2s ease',
+                    padding: '8px'
+                  }}
+                  title="Sticker Controls"
+                >
+                  <Cat size={20} />
+                </motion.button>
 
-              <motion.button 
-                onClick={toggleStickers}
-                whileHover={{ scale: 1.1, color: 'var(--accent)' }}
-                className="cursor-target"
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: stickersEnabled ? 'var(--text-primary)' : 'var(--text-muted)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'color 0.2s ease',
-                  padding: '8px'
-                }}
-                title={stickersEnabled ? "Disable Characters" : "Enable Characters"}
-              >
-                <Cat size={20} />
-              </motion.button>
+                <CatMenuPopup
+                  isOpen={isCatMenuOpen}
+                  onClose={() => setIsCatMenuOpen(false)}
+                  stickersEnabled={stickersEnabled}
+                  asciiMode={asciiMode}
+                  onToggleStickers={() => setStickersEnabled((prev) => !prev)}
+                  onToggleAsciiMode={toggleAsciiMode}
+                />
+              </div>
 
               <motion.button 
                 onClick={() => {
@@ -314,9 +293,13 @@ function App() {
         {currentView === 'home' ? (
           <>
             <Hero />
+            <WavyDivider />
             <Skills />
+            <WavyDivider />
             <Projects />
+            <WavyDivider />
             <Experience />
+            <WavyDivider />
             <Contact stickersEnabled={stickersEnabled} asciiMode={asciiMode} />
           </>
         ) : currentView === 'about' ? (
@@ -344,10 +327,8 @@ function App() {
         )}
       </main>
 
-      <footer style={{ 
-        borderTop: '1px solid var(--border-strong)', 
-        marginTop: '64px',
-      }}>
+      <WavyDivider />
+      <footer style={{ marginTop: '16px' }}>
         <div style={{ 
           maxWidth: 'var(--container-max)', 
           margin: '0 auto', 

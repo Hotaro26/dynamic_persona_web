@@ -68,7 +68,7 @@ export const Projects = () => {
   }, [selected]);
 
   return (
-    <section className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '64px' }}>
+    <section className="technical-grid" style={{ paddingBottom: '64px' }}>
       <div style={{ gridColumn: '1 / span 12', margin: '32px 0' }}>
         <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 02: PINNED_REPOSITORIES ]</h2>
       </div>

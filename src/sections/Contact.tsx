@@ -58,7 +58,7 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
   };
 
   return (
-    <section id="contact" className="technical-grid" style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '64px' }}>
+    <section id="contact" className="technical-grid" style={{ paddingBottom: '64px' }}>
       <div style={{ gridColumn: '1 / span 12', marginBottom: '32px' }}>
         <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 05: CONTACT_PROTOCOL ]</h2>
       </div>
