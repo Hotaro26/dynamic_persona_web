@@ -62,8 +62,8 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
             right: 0,
             width: '220px',
             background: 'var(--bg-primary)',
-            border: '1px solid var(--accent)',
-            boxShadow: '4px 4px 0px color-mix(in srgb, var(--accent) 45%, transparent)',
+            border: '1px solid var(--border-strong)',
+            boxShadow: 'none',
             zIndex: 200,
           }}
         >

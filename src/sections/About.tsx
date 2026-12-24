@@ -31,44 +31,19 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
 
   return (
     <section className="technical-grid" style={{ paddingBottom: '64px', position: 'relative' }}>
-      {/* Floating back button & sticker at bottom left */}
-      <div style={{ position: 'fixed', bottom: '0px', left: '20px', zIndex: 0, display: 'flex', alignItems: 'flex-end', gap: '24px' }}>
+      {/* Decorative floating sticker (only on wide viewports where left margin is clear) */}
+      <div
+        className="about-floating-sticker"
+        style={{ position: 'fixed', bottom: '0px', left: '20px', zIndex: 20, display: 'flex', alignItems: 'flex-end', pointerEvents: 'none' }}
+      >
         <AnimatePresence>
           {stickersEnabled && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: 50 }}
-              style={{ display: 'flex', alignItems: 'flex-end', gap: '24px' }}
+              style={{ display: 'flex', alignItems: 'flex-end' }}
             >
-              <TuiDialog
-                asciiMode={asciiMode}
-                tail="left"
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ type: 'spring', stiffness: 200, delay: 1.2 }}
-                bubbleStyle={{
-                  position: 'absolute',
-                  bottom: '220px',
-                  left: '150px',
-                  background: 'var(--bg-secondary)',
-                  color: 'var(--text-primary)',
-                  padding: '12px 16px',
-                  borderRadius: '16px 16px 16px 0px',
-                  border: '1px solid var(--border-subtle)',
-                  borderLeft: '3px solid var(--accent)',
-                  fontSize: '11px',
-                  lineHeight: 1.5,
-                  maxWidth: '200px',
-                  boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-                  zIndex: 10,
-                  pointerEvents: 'none',
-                  fontStyle: 'italic'
-                }}
-              >
-                {THOUGHTS[thoughtIndex]}
-              </TuiDialog>
-              
               {asciiMode ? (
                 <AsciiSticker
                   artKey="left3"
@@ -95,45 +70,70 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
                   }}
                 />
               )}
+
+              <TuiDialog
+                asciiMode={asciiMode}
+                tail="left"
+                initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 200, delay: 0 }}
+                bubbleStyle={{
+                  position: 'relative',
+                  left: '-40px',
+                  bottom: '220px',
+                  background: 'var(--bg-secondary)',
+                  color: 'var(--text-primary)',
+                  padding: '12px 16px',
+                  borderRadius: '16px 16px 16px 0px',
+                  border: '1px solid var(--border-subtle)',
+                  borderLeft: '3px solid var(--accent)',
+                  fontSize: '11px',
+                  lineHeight: 1.5,
+                  maxWidth: '200px',
+                  boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
+                  zIndex: 10,
+                  pointerEvents: 'none',
+                  fontStyle: 'italic'
+                }}
+              >
+                {THOUGHTS[thoughtIndex]}
+              </TuiDialog>
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+
+      <div style={{ gridColumn: '1 / span 12', margin: '16px 0 24px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', position: 'relative', zIndex: 1 }}>
+        <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 06: ABOUT_ME_PROTOCOL ]</h2>
         {onGoHome && (
           <motion.button
             onClick={onGoHome}
-            whileHover={{ y: -4, backgroundColor: 'var(--accent)', color: 'var(--bg-primary)' }}
-            whileTap={{ scale: 0.9 }}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 200, delay: 0.4 }}
+            whileHover={{ y: -2, borderColor: 'var(--accent)', color: 'var(--accent)' }}
+            whileTap={{ scale: 0.96 }}
+            className="mono cursor-target"
             style={{
-              marginBottom: '40px',
-              padding: '16px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--bg-tertiary)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '8px 14px',
+              borderRadius: '100px',
+              backgroundColor: 'var(--bg-secondary)',
               color: 'var(--text-primary)',
               border: '1px solid var(--border-subtle)',
               cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)',
-              pointerEvents: 'auto',
-              transition: 'color 0.2s ease, background-color 0.2s ease'
+              fontSize: '11px',
+              transition: 'color 0.2s ease, border-color 0.2s ease'
             }}
             title="Return Home"
           >
-            <Home size={28} />
+            <Home size={13} />
+            <span>HOME</span>
           </motion.button>
         )}
       </div>
 
-      <div style={{ gridColumn: '1 / span 12', margin: '32px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1 }}>
-        <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 06: ABOUT_ME_PROTOCOL ]</h2>
-      </div>
-
       {/* Tabs / Navigation inside About Me */}
-      <div style={{ gridColumn: '1 / span 12', display: 'flex', gap: '8px', marginBottom: '24px', position: 'relative', zIndex: 1, overflowX: 'auto', paddingBottom: '8px' }}>
+      <div style={{ gridColumn: '1 / span 12', display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px', position: 'relative', zIndex: 1 }}>
         {[
           { id: 'profile', label: 'USER_BIO', icon: User },
           { id: 'specs', label: 'SYSTEM_SPECS', icon: Settings },
@@ -160,6 +160,8 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
                 fontSize: '11px',
                 fontWeight: isActive ? 600 : 500,
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
                 transition: 'all 0.2s ease'
               }}
             >
@@ -195,7 +197,7 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
                   </p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                   <div className="border-box" style={{ borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div className="mono" style={{ fontSize: '11px', color: 'var(--accent)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Coffee size={12} />
@@ -217,7 +219,8 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
                 </div>
               </div>
 
-              <div className="grid-span-4 tablet-span-12" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div className="grid-span-4 tablet-span-12" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
+                <div style={{ width: '100%', maxWidth: '380px' }}>
                 <ProfileCard
                   name="Hotaro"
                   title="Independent Developer"
@@ -243,8 +246,7 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
                   behindGlowColor="rgba(125, 190, 255, 0.67)"
                   innerGradient="linear-gradient(145deg, #60496e8c 0%, #71C4FF44 100%)"
                 />
-
-
+                </div>
               </div>
             </motion.div>
           )}
@@ -271,7 +273,7 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
                     { key: 'EDITOR_ENVIRONMENT', val: 'Neovim (LazyVim base)' },
                     { key: 'DOTFILES', val: 'Noctalia Config' }
                   ].map((spec) => (
-                    <div key={spec.key} style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px dotted var(--border-subtle)', paddingBottom: '8px', fontSize: '12px' }}>
+                    <div key={spec.key} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 12px', borderBottom: '1px dotted var(--border-subtle)', paddingBottom: '8px', fontSize: '12px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>{spec.key}</span>
                       <span style={{ color: 'var(--accent)', fontWeight: 500 }}>{spec.val}</span>
                     </div>
@@ -356,6 +358,11 @@ export const About = ({ onGoHome, stickersEnabled = true, asciiMode = true }: { 
         </AnimatePresence>
       </div>
       <style>{`
+        @media (max-width: 1680px) {
+          .about-floating-sticker {
+            display: none !important;
+          }
+        }
         .bio-keyword {
           display: inline-block;
           background-color: color-mix(in srgb, var(--accent) 12%, transparent);

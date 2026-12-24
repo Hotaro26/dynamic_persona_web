@@ -20,8 +20,14 @@
             document.documentElement.style.backgroundColor = '#ffffff';
           }
           var accent = localStorage.getItem('accent');
+          if (theme !== 'dark' && accent && accent.toLowerCase() === '#ffffff') {
+            accent = '#495057';
+            localStorage.setItem('accent', accent);
+          }
           if (accent) {
             document.documentElement.style.setProperty('--accent', accent);
+          } else if (theme === 'dark') {
+            document.documentElement.style.setProperty('--accent', '#ffffff');
           }
         } catch (e) {}
       })();

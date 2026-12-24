@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, ArrowUpRight, Copy, Trash2, Skull } from 'lucide-react';
+import { Mail, ArrowUpRight, Trash2, Skull } from 'lucide-react';
 import { FaGithub, FaDiscord, FaPinterest } from 'react-icons/fa';
 import { TbBrandSpacehey } from 'react-icons/tb';
 import { SiSubstack } from 'react-icons/si';
@@ -23,8 +23,6 @@ const THOUGHTS = [
 ];
 
 export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickersEnabled?: boolean; asciiMode?: boolean }) => {
-  const [copied, setCopied] = useState(false);
-  const [copiedAlt, setCopiedAlt] = useState(false);
   const [showExtraLinks, setShowExtraLinks] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
@@ -42,20 +40,6 @@ export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickers
     }, 30000);
     return () => clearInterval(interval);
   }, []);
-
-const handleCopyDiscord = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText('flawed_mango');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleCopyDiscordAlt = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText('forest.nnymph');
-    setCopiedAlt(true);
-    setTimeout(() => setCopiedAlt(false), 2000);
-  };
 
   return (
     <section id="contact" className="technical-grid" style={{ paddingBottom: '64px' }}>
@@ -83,22 +67,6 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
             boxShadow: '0 20px 40px rgba(0, 0, 0, 0.05)',
           }}
         >
-          {/* Subtle gradient orb for premium feel */}
-          <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', borderRadius: 'inherit', pointerEvents: 'none' }}>
-            <div style={{
-              position: 'absolute',
-              top: '-50%',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '400px',
-              height: '400px',
-              background: 'var(--accent)',
-              filter: 'blur(150px)',
-              opacity: 0.15,
-              pointerEvents: 'none'
-            }} />
-          </div>
-
           <div style={{
             display: 'flex',
             flexDirection: 'row',
@@ -206,28 +174,30 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
                   <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
                 </motion.a>
                 
-                <motion.button 
+                <motion.a 
                   layout
-                  onClick={handleCopyDiscord}
+                  href="https://substack.com/@hotaro26"
+                  target="_blank" rel="noopener noreferrer"
                   whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
                   className="cursor-target"
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', cursor: 'pointer', fontFamily: 'inherit' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}
                 >
-                  <FaDiscord size={18} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>{copied ? 'Copied!' : 'flawed_mango'}</span>
-                  <Copy size={14} style={{ opacity: 0.5 }} />
-                </motion.button>
-                <motion.button 
+                  <SiSubstack size={18} style={{ color: 'var(--accent)' }} />
+                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>Substack</span>
+                  <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
+                </motion.a>
+                <motion.a 
                   layout
-                  onClick={handleCopyDiscordAlt}
+                  href="https://discord.com/users/1221816622046515262"
+                  target="_blank" rel="noopener noreferrer"
                   whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
                   className="cursor-target"
-                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', cursor: 'pointer', fontFamily: 'inherit' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }}
                 >
                   <FaDiscord size={18} style={{ color: 'var(--accent)' }} />
-                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>{copiedAlt ? 'Copied!' : 'forest.nnymph'}</span>
-                  <Copy size={14} style={{ opacity: 0.5 }} />
-                </motion.button>
+                  <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>Discord</span>
+                  <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
+                </motion.a>
 
                       <motion.a 
                         layout
@@ -260,24 +230,6 @@ const handleCopyDiscord = (e: React.MouseEvent) => {
                       >
                         <TbBrandSpacehey size={18} style={{ color: 'var(--accent)' }} />
                         <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>SpaceHey</span>
-                        <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
-                      </motion.a>
-
-
-                      <motion.a 
-                        layout
-                        initial={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
-                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                        exit={{ opacity: 0, scale: 0.8, filter: 'blur(4px)' }}
-                        transition={{ duration: 0.2, delay: 0.15 }}
-                        href="https://substack.com/@hotaro344?r=8kfre5&utm_campaign=profile&utm_medium=profile-page"
-                        target="_blank" rel="noopener noreferrer"
-                        whileHover={{ y: -4, background: 'var(--bg-tertiary)', borderColor: 'var(--accent)' }}
-                        className="cursor-target"
-                        style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 28px', textDecoration: 'none', color: 'var(--text-primary)', transition: 'background 0.2s ease, border-color 0.2s ease', borderRadius: '100px', border: '1px solid var(--border-subtle)', background: 'var(--bg-primary)', whiteSpace: 'nowrap' }}
-                      >
-                        <SiSubstack size={18} style={{ color: 'var(--accent)' }} />
-                        <span style={{ fontWeight: 500, fontSize: '0.95rem' }}>Substack</span>
                         <ArrowUpRight size={14} style={{ opacity: 0.5 }} />
                       </motion.a>
                     </>

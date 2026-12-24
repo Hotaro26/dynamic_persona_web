@@ -21,13 +21,17 @@ import TargetCursor from './components/TargetCursor';
 import FaultyTerminal from './components/FaultyTerminal';
 import { AboutPrompt } from './components/AboutPrompt';
 import { SupportPill } from './components/SupportPill';
+import { LastFmPill, preloadLastFmTrack } from './components/LastFmPill';
 
 function App() {
   const [terminalEnabled, setTerminalEnabled] = useState(() => {
     return localStorage.getItem('terminal-bg') === 'true';
   });
   const [accentColor, setAccentColor] = useState(() => {
-    return localStorage.getItem('accent') || '#495057';
+    const saved = localStorage.getItem('accent');
+    const isDark = localStorage.getItem('theme') === 'dark';
+    if (!isDark && saved?.toLowerCase() === '#ffffff') return '#495057';
+    return saved || (isDark ? '#ffffff' : '#495057');
   });
   const [theme] = useState(() => {
     return localStorage.getItem('theme') || 'light';
@@ -44,6 +48,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSupportPillOpen, setIsSupportPillOpen] = useState(false);
+  const [isLastFmPillOpen, setIsLastFmPillOpen] = useState(false);
 
   const toggleAsciiMode = () => {
     setAsciiMode((prev) => {
@@ -54,6 +59,8 @@ function App() {
   };
 
   useEffect(() => {
+    preloadLastFmTrack();
+
     const handleToggle = (e: any) => setTerminalEnabled(e.detail);
     window.addEventListener('terminal-bg-change', handleToggle);
     
@@ -107,8 +114,9 @@ function App() {
       />
       <ScrollToTop />
       <SupportPill onOpenChange={setIsSupportPillOpen} />
+      <LastFmPill onOpenChange={setIsLastFmPillOpen} />
       {stickersEnabled && <WelcomePopup asciiMode={asciiMode} />}
-      {stickersEnabled && currentView === 'home' && <LeftPopup isHidden={isSupportPillOpen} asciiMode={asciiMode} />}
+      {stickersEnabled && currentView === 'home' && <LeftPopup isHidden={isSupportPillOpen || isLastFmPillOpen} asciiMode={asciiMode} />}
       <AboutPrompt 
         currentView={currentView}
         stickersEnabled={stickersEnabled}
@@ -343,8 +351,7 @@ function App() {
             className="mono" 
             style={{ fontSize: '11px', color: 'var(--text-muted)', cursor: 'default', transition: 'color 0.2s' }}
           >
-            © 2026 hotaro. ALL_RIGHTS_RESERVED. <br />
-            BUILT_WITH_REACT_AND_FRAMER_MOTION.
+            © 2026 hotaro. ALL_RIGHTS_RESERVED.
           </motion.p>
         </div>
       </footer>

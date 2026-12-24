@@ -94,9 +94,13 @@ p {
 }
 
 .border-box {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border-subtle));
   padding: calc(var(--grid-unit) * 2);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section h2.mono {
+  color: color-mix(in srgb, var(--accent) 75%, var(--text-muted)) !important;
 }
 
 .hover-text-accent {

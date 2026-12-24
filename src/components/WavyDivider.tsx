@@ -36,7 +36,7 @@ export const WavyDivider: React.FC<WavyDividerProps> = ({ maxWidth = 'var(--cont
             <path
               d="M 0 7 Q 12 1, 24 7 T 48 7"
               fill="none"
-              stroke="var(--border-strong)"
+              stroke="color-mix(in srgb, var(--accent) 55%, var(--border-strong))"
               strokeWidth="1.25"
             />
             <animateTransform

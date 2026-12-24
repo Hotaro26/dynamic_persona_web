@@ -19,6 +19,12 @@ export const ThemeToggle = () => {
 
   const toggle = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
+    const currentAccent = localStorage.getItem('accent');
+    if (newTheme === 'light' && (!currentAccent || currentAccent.toLowerCase() === '#ffffff')) {
+      localStorage.setItem('accent', '#495057');
+    } else if (newTheme === 'dark' && (!currentAccent || currentAccent.toLowerCase() === '#495057' || currentAccent.toLowerCase() === '#1a1a1a')) {
+      localStorage.setItem('accent', '#ffffff');
+    }
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
     window.location.reload();
@@ -27,19 +33,24 @@ export const ThemeToggle = () => {
   return (
     <motion.button 
       onClick={toggle}
-      whileHover={{ scale: 1.05, background: 'var(--bg-secondary)' }}
+      whileHover={{ scale: 1.1, color: 'var(--accent)' }}
       whileTap={{ scale: 0.95 }}
-      className="mono"
+      className="cursor-target"
       style={{ 
+        background: 'transparent',
+        border: 'none',
+        color: 'var(--text-primary)',
         display: 'flex', 
         alignItems: 'center', 
-        gap: '8px',
-        fontSize: '12px',
-        textTransform: 'uppercase'
+        justifyContent: 'center',
+        cursor: 'pointer',
+        transition: 'color 0.2s ease',
+        padding: '8px'
       }}
+      title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
+      aria-label={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
     >
-      {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
-      <span className="hide-mobile">{theme === 'light' ? '[ MODE: DARK ]' : '[ MODE: LIGHT ]'}</span>
+      {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
     </motion.button>
   );
 };

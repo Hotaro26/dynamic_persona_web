@@ -62,32 +62,31 @@ export const TuiDialog: React.FC<TuiDialogProps> = ({
         ...style,
         background: 'var(--bg-primary)',
         color: 'var(--text-primary)',
-        border: '1px solid var(--accent)',
-        borderLeft: '1px solid var(--accent)',
-        borderRight: '1px solid var(--accent)',
+        border: '1px solid color-mix(in srgb, var(--accent) 65%, var(--border-strong))',
+        borderLeft: '1px solid color-mix(in srgb, var(--accent) 65%, var(--border-strong))',
+        borderRight: '1px solid color-mix(in srgb, var(--accent) 65%, var(--border-strong))',
         borderRadius: '0px',
-        padding: '0px',
-        boxShadow: '4px 4px 0px color-mix(in srgb, var(--accent) 45%, transparent)',
+        padding: '8px 12px',
+        boxShadow: 'none',
         fontStyle: 'normal',
       }}
     >
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '4px 10px',
-          borderBottom: '1px dashed color-mix(in srgb, var(--accent) 50%, transparent)',
           fontSize: '9px',
-          letterSpacing: '0.06em',
+          lineHeight: 1,
+          letterSpacing: '0.04em',
           color: 'var(--accent)',
-          background: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+          marginBottom: '6px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          opacity: 0.85,
         }}
       >
-        <span>{tail === 'left' ? '┌─[ >_ SYS_MSG ]' : '[ SYS_MSG _< ]─┐'}</span>
-        <span>{tail === 'left' ? '─┐' : '┌─'}</span>
+        <span>{tail === 'left' ? '+--[ msg ]' : '[ msg ]--+'}</span>
+        <span>{tail === 'left' ? '--+' : '+--'}</span>
       </div>
-      <div className="pixel-font" style={{ padding: '10px 12px', fontFamily: 'var(--pixel)', fontSize: '13px', lineHeight: 1.45 }}>
+      <div className="pixel-font" style={{ fontFamily: 'var(--pixel)', fontSize: '13px', lineHeight: 1.45 }}>
         {children}
       </div>
     </motion.div>

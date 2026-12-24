@@ -245,21 +245,67 @@ export const LoadingScreen = ({ onComplete, asciiMode = true }: { onComplete: ()
               [ LOADING... {progress}% ]
             </div>
             <div style={{ 
-              height: '2px', 
+              position: 'relative',
+              height: '14px', 
               width: '100%', 
-              background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
               overflow: 'hidden',
-              borderRadius: '2px'
             }}>
+              {/* Faint wavy track */}
+              <svg width="100%" height="14" style={{ display: 'block', position: 'absolute', inset: 0 }} aria-hidden="true">
+                <defs>
+                  <pattern id="loading-wave-bg" width="48" height="14" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M 0 7 Q 12 1, 24 7 T 48 7"
+                      fill="none"
+                      stroke={isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.16)'}
+                      strokeWidth="1.5"
+                    />
+                    <animateTransform
+                      attributeName="patternTransform"
+                      type="translate"
+                      from="0 0"
+                      to="48 0"
+                      dur="2s"
+                      repeatCount="indefinite"
+                    />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="14" fill="url(#loading-wave-bg)" />
+              </svg>
+
+              {/* Animated wavy progress fill */}
               <motion.div
                 initial={{ width: '0%' }}
                 animate={{ width: `${progress}%` }}
                 transition={{ type: 'spring', damping: 20, stiffness: 100 }}
                 style={{
+                  position: 'relative',
                   height: '100%',
-                  background: 'var(--accent)',
+                  overflow: 'hidden',
                 }}
-              />
+              >
+                <svg width="400" height="14" style={{ display: 'block' }} aria-hidden="true">
+                  <defs>
+                    <pattern id="loading-wave-fg" width="48" height="14" patternUnits="userSpaceOnUse">
+                      <path
+                        d="M 0 7 Q 12 1, 24 7 T 48 7"
+                        fill="none"
+                        stroke="var(--accent)"
+                        strokeWidth="1.75"
+                      />
+                      <animateTransform
+                        attributeName="patternTransform"
+                        type="translate"
+                        from="0 0"
+                        to="48 0"
+                        dur="2s"
+                        repeatCount="indefinite"
+                      />
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="14" fill="url(#loading-wave-fg)" />
+                </svg>
+              </motion.div>
             </div>
 
             <div style={{

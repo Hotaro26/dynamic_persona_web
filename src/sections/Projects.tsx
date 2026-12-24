@@ -47,11 +47,11 @@ const PROJECTS = [
   },
   {
     id: 'p6',
-    title: 'miko',
-    description: 'A manga reader app built purely with kotlin and jetpack compose.',
-    longDescription: 'A native Android manga reader app built entirely with Kotlin and Jetpack Compose. It features the latest Material Expressive 3 UI and seamless AniList tracker integration.',
-    tech: ['Kotlin', 'Jetpack Compose', 'Android', 'Manga'],
-    links: { github: 'https://github.com/Hotaro26/miko' }
+    title: 'brik',
+    description: 'Lock distractions behind QR codes, passwords, schedules, and strict Android enforcement.',
+    longDescription: 'Free, open-source, 100% offline alternative to Brick, Opal & Screenzen with OS-level blocking via Shizuku and Device Owner enforcement, Material 3 UI, schedules, and QR/password locks.',
+    tech: ['Kotlin', 'Android', 'Material 3', 'Open Source'],
+    links: { github: 'https://github.com/Hotaro26/brik' }
   }
 ];
 

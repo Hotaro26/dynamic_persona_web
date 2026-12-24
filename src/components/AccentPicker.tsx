@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const COLORS = [
+  { label: 'White', value: '#ffffff' },
   { label: 'Slate', value: '#495057' },
   { label: 'Azure', value: '#228be6' },
   { label: 'Emerald', value: '#2b8a3e' },
@@ -12,7 +13,11 @@ const COLORS = [
 
 export const AccentPicker = () => {
   const [accent, setAccent] = useState(() => {
-    return localStorage.getItem('accent') || '#495057';
+    const saved = localStorage.getItem('accent');
+    const isDark = localStorage.getItem('theme') === 'dark';
+    if (!isDark && saved?.toLowerCase() === '#ffffff') return '#495057';
+    if (saved) return saved;
+    return isDark ? '#ffffff' : '#495057';
   });
 
   useEffect(() => {

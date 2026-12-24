@@ -59,7 +59,7 @@ export const AsciiSticker: React.FC<AsciiStickerProps> = ({
       animate={animate}
       exit={exit}
       transition={transition}
-      whileHover={whileHover ?? { scale: 1.03, color: 'var(--accent)' }}
+      whileHover={whileHover ?? { scale: 1.03, filter: 'brightness(1.15)' }}
       style={{
         fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
         fontSize: computedFontSize,
@@ -68,7 +68,7 @@ export const AsciiSticker: React.FC<AsciiStickerProps> = ({
         margin: 0,
         padding: 0,
         whiteSpace: 'pre',
-        color: 'var(--text-primary)',
+        color: 'var(--accent)',
         userSelect: 'none',
         pointerEvents: 'auto',
         cursor: onClick ? 'pointer' : 'default',
