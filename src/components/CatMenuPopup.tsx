@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { SakuraFlavourSetting } from './SakuraBranches';
+import type { MeadowFlavourSetting } from './FooterMeadow';
 
 export type ScrollFlavourId = 'parchment' | 'bamboo' | 'sakura' | 'midnight' | 'crimson';
 export type ScrollFlavourSetting = 'random' | ScrollFlavourId;
@@ -106,6 +107,8 @@ interface CatMenuPopupProps {
   fightEnabled: boolean;
   sakuraEnabled: boolean;
   sakuraFlavourSetting: SakuraFlavourSetting;
+  meadowEnabled: boolean;
+  meadowFlavourSetting: MeadowFlavourSetting;
   onToggleStickers: () => void;
   onToggleAsciiMode: () => void;
   onTogglePets: () => void;
@@ -113,6 +116,8 @@ interface CatMenuPopupProps {
   onToggleFight: () => void;
   onToggleSakura: () => void;
   onCycleSakuraFlavour: () => void;
+  onToggleMeadow: () => void;
+  onCycleMeadowFlavour: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -154,6 +159,8 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   fightEnabled,
   sakuraEnabled,
   sakuraFlavourSetting,
+  meadowEnabled,
+  meadowFlavourSetting,
   onToggleStickers,
   onToggleAsciiMode,
   onTogglePets,
@@ -161,6 +168,8 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   onToggleFight,
   onToggleSakura,
   onCycleSakuraFlavour,
+  onToggleMeadow,
+  onCycleMeadowFlavour,
   scrollRef,
 }) => {
   const internalRef = React.useRef<HTMLDivElement>(null);
@@ -465,6 +474,54 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
               <span>BRANCH</span>
               <span style={{ color: theme.muted }}>
                 [{sakuraFlavourSetting.toUpperCase()}]
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onToggleMeadow}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>MEADOW</span>
+              <span style={{ color: meadowEnabled ? theme.onColor : theme.offColor }}>
+                {meadowEnabled ? '[ ON ]' : '[ OFF ]'}
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onCycleMeadowFlavour}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>FLORA</span>
+              <span style={{ color: theme.muted }}>
+                [{meadowFlavourSetting.toUpperCase()}]
               </span>
             </button>
 

@@ -46,12 +46,14 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--sans);
   font-size: 14px;
   line-height: 1.6;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;

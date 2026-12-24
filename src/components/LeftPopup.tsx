@@ -88,8 +88,9 @@ export const LeftPopup = ({ isHidden = false, asciiMode = true }: { isHidden?: b
             transition={{ type: 'spring', stiffness: 200, delay: 0.5 }}
             bubbleStyle={{
               position: 'relative',
-              left: '-60px',
-              bottom: '160px',
+              left: '-24px',
+              bottom: '220px',
+              zIndex: 10,
               background: 'var(--bg-secondary)',
               color: 'var(--text-primary)',
               padding: '16px',

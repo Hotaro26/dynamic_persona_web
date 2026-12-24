@@ -19,6 +19,13 @@ import {
   type SakuraFlavourId,
   type SakuraFlavourSetting,
 } from './components/SakuraBranches';
+import {
+  FooterMeadow,
+  MEADOW_FLAVOUR_CYCLE,
+  MEADOW_FLAVOUR_IDS,
+  type MeadowFlavourId,
+  type MeadowFlavourSetting,
+} from './components/FooterMeadow';
 import { useRef } from 'react';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
@@ -84,6 +91,24 @@ function App() {
     }
     return 'snow';
   });
+  const [meadowEnabled, setMeadowEnabled] = useState(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) return false;
+    return localStorage.getItem('footer-meadow') !== 'false';
+  });
+  const [meadowFlavourSetting, setMeadowFlavourSetting] = useState<MeadowFlavourSetting>(() => {
+    const saved = localStorage.getItem('meadow-flavour') as MeadowFlavourSetting | null;
+    return saved && MEADOW_FLAVOUR_CYCLE.includes(saved) ? saved : 'snow';
+  });
+  const [activeMeadowFlavour, setActiveMeadowFlavour] = useState<MeadowFlavourId>(() => {
+    const saved = localStorage.getItem('meadow-flavour') as MeadowFlavourSetting | null;
+    if (saved === 'random') {
+      return MEADOW_FLAVOUR_IDS[Math.floor(Math.random() * MEADOW_FLAVOUR_IDS.length)];
+    }
+    if (saved && MEADOW_FLAVOUR_IDS.includes(saved)) {
+      return saved;
+    }
+    return 'snow';
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -145,6 +170,26 @@ function App() {
     }
   };
 
+  const toggleMeadow = () => {
+    setMeadowEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('footer-meadow', String(next));
+      return next;
+    });
+  };
+
+  const cycleMeadowFlavour = () => {
+    const idx = MEADOW_FLAVOUR_CYCLE.indexOf(meadowFlavourSetting);
+    const next = MEADOW_FLAVOUR_CYCLE[(idx + 1) % MEADOW_FLAVOUR_CYCLE.length];
+    setMeadowFlavourSetting(next);
+    localStorage.setItem('meadow-flavour', next);
+    if (next === 'random') {
+      setActiveMeadowFlavour(MEADOW_FLAVOUR_IDS[Math.floor(Math.random() * MEADOW_FLAVOUR_IDS.length)]);
+    } else {
+      setActiveMeadowFlavour(next);
+    }
+  };
+
   useEffect(() => {
     preloadLastFmTrack();
 
@@ -202,7 +247,6 @@ function App() {
       <ScrollToTop />
       <SupportPill onOpenChange={setIsSupportPillOpen} />
       <LastFmPill onOpenChange={setIsLastFmPillOpen} />
-      {sakuraEnabled && <SakuraBranches flavour={activeSakuraFlavour} />}
       {stickersEnabled && <WelcomePopup asciiMode={asciiMode} />}
       {stickersEnabled && currentView === 'home' && <LeftPopup isHidden={isSupportPillOpen || isLastFmPillOpen} asciiMode={asciiMode} />}
       <AboutPrompt 
@@ -233,6 +277,8 @@ function App() {
         fightEnabled={fightEnabled}
         sakuraEnabled={sakuraEnabled}
         sakuraFlavourSetting={sakuraFlavourSetting}
+        meadowEnabled={meadowEnabled}
+        meadowFlavourSetting={meadowFlavourSetting}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
@@ -240,6 +286,8 @@ function App() {
         onToggleFight={toggleFight}
         onToggleSakura={toggleSakura}
         onCycleSakuraFlavour={cycleSakuraFlavour}
+        onToggleMeadow={toggleMeadow}
+        onCycleMeadowFlavour={cycleMeadowFlavour}
         scrollRef={scrollRef}
       />
       
@@ -394,6 +442,7 @@ function App() {
       </header>
 
       <main ref={mainRef} style={{ position: 'relative', zIndex: 1 }}>
+        {sakuraEnabled && <SakuraBranches flavour={activeSakuraFlavour} />}
         {petsEnabled && <RoamingButterflies containerRef={mainRef} isScrollOpen={isCatMenuOpen} scrollRef={scrollRef} />}
         {fightEnabled && currentView === 'home' && <StickmanFight containerRef={mainRef} />}
         {currentView === 'home' ? (
@@ -434,15 +483,18 @@ function App() {
       </main>
 
       <WavyDivider creature={petsEnabled ? 'fox' : undefined} />
-      <footer style={{ marginTop: '16px' }}>
+      <footer style={{ marginTop: '16px', position: 'relative', overflow: 'hidden' }}>
+        {meadowEnabled && <FooterMeadow flavour={activeMeadowFlavour} />}
         <div style={{ 
           maxWidth: 'var(--container-max)', 
           margin: '0 auto', 
           width: '100%', 
-          padding: '64px 32px',
+          padding: '24px 32px 108px 32px',
           display: 'flex',
           justifyContent: 'center',
-          textAlign: 'center'
+          textAlign: 'center',
+          position: 'relative',
+          zIndex: 1
         }}>
           <motion.p 
             whileHover={{ color: 'var(--text-primary)' }}

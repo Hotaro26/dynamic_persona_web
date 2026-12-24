@@ -289,8 +289,8 @@ export const SakuraBranches: React.FC<{ flavour?: SakuraFlavourId }> = ({ flavou
     <>
       <div
         style={{
-          position: 'fixed',
-          top: '80px',
+          position: 'absolute',
+          top: 0,
           left: 0,
           width: 'clamp(145px, 22vw, 320px)',
           pointerEvents: 'none',
@@ -303,8 +303,8 @@ export const SakuraBranches: React.FC<{ flavour?: SakuraFlavourId }> = ({ flavou
 
       <div
         style={{
-          position: 'fixed',
-          top: '80px',
+          position: 'absolute',
+          top: 0,
           right: 0,
           width: 'clamp(145px, 22vw, 320px)',
           pointerEvents: 'none',
