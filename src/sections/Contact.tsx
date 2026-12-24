@@ -3,11 +3,12 @@ import { Mail, ArrowUpRight, Trash2, Skull } from 'lucide-react';
 import { FaGithub, FaDiscord, FaPinterest } from 'react-icons/fa';
 import { TbBrandSpacehey } from 'react-icons/tb';
 import { SiSubstack } from 'react-icons/si';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import contactSticker from '../assets/contact-sticker.png';
 import contactSticker2 from '../assets/contact-sticker-2.png';
 import { AsciiSticker } from '../components/AsciiSticker';
 import { TuiDialog } from '../components/TuiDialog';
+import { ContactButterfly } from '../components/ContactButterfly';
 import type { AsciiStickerKey } from '../data/asciiStickers';
 
 const STICKERS = [contactSticker, contactSticker2];
@@ -26,6 +27,7 @@ export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickers
   const [showExtraLinks, setShowExtraLinks] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
+  const pillsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -148,7 +150,9 @@ export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickers
                 <span className="contact-keyword">hiring</span>, or just a friendly chat. Reach out across any of these platforms.
               </p>
               
-              <motion.div layout style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <div ref={pillsRef} style={{ position: 'relative', width: '100%' }}>
+                <ContactButterfly containerRef={pillsRef} />
+                <motion.div layout style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
                 <motion.a 
                   layout
                   href="mailto:sakibreza035@gmail.com"
@@ -235,7 +239,8 @@ export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickers
                     </>
                   )}
                 </AnimatePresence>
-              </motion.div>
+                </motion.div>
+              </div>
             </div>
           </div>
           

@@ -5,97 +5,33 @@ interface WalkingCatProps {
   containerWidth: number;
 }
 
-/**
- * Organic, articulated SVG cat that walks along the wavy divider,
- * planting its front and back paws directly onto the undulating curve.
- */
-export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
-  const rafRef = useRef<number | null>(null);
-  const stateRef = useRef({
-    x: CONTAINER_PADDING_X + 24,
-    dir: 1 as 1 | -1,
-    phase: 0,
-    tailPhase: 0,
-    pauseTimer: 0,
-    blinkTimer: 2.5,
-    isBlinking: false,
-    lastTime: 0,
-  });
+interface CatEntity {
+  x: number;
+  dir: 1 | -1;
+  phase: number;
+  tailPhase: number;
+  blinkTimer: number;
+  isBlinking: boolean;
+}
 
-  const [, setTick] = useState(0);
-
-  useEffect(() => {
-    const animate = (now: number) => {
-      const s = stateRef.current;
-      if (!s.lastTime) s.lastTime = now;
-      const dt = Math.min(0.05, (now - s.lastTime) / 1000);
-      s.lastTime = now;
-
-      s.tailPhase += dt * 3.1;
-
-      s.blinkTimer -= dt;
-      if (s.blinkTimer <= 0) {
-        if (!s.isBlinking) {
-          s.isBlinking = true;
-          s.blinkTimer = 0.14;
-        } else {
-          s.isBlinking = false;
-          s.blinkTimer = 2.2 + Math.random() * 3.2;
-        }
-      }
-
-      const minX = CONTAINER_PADDING_X + 8;
-      const maxX = Math.max(minX + 40, containerWidth - CONTAINER_PADDING_X - 52);
-
-      if (s.pauseTimer > 0) {
-        s.pauseTimer -= dt;
-      } else {
-        const speed = 34;
-        s.x += s.dir * speed * dt;
-        s.phase += dt * 6.2;
-
-        if (s.x >= maxX) {
-          s.x = maxX;
-          s.dir = -1;
-          s.pauseTimer = 1.1;
-        } else if (s.x <= minX) {
-          s.x = minX;
-          s.dir = 1;
-          s.pauseTimer = 1.1;
-        } else if (Math.random() < 0.0018) {
-          s.pauseTimer = 1.2 + Math.random() * 1.2;
-        }
-      }
-
-      setTick((t) => (t + 1) % 100000);
-      rafRef.current = requestAnimationFrame(animate);
-    };
-
-    rafRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    };
-  }, [containerWidth]);
-
-  const s = stateRef.current;
-  const isWalking = s.pauseTimer <= 0;
-  const nowSec = performance.now() / 1000;
-
-  // Compute wave height under back paws (x=13 in local cat space) and front paws (x=31)
-  const svgBaseX = s.x - CONTAINER_PADDING_X;
-  const backSvgX = s.dir === 1 ? svgBaseX + 13 : svgBaseX + (48 - 13);
-  const frontSvgX = s.dir === 1 ? svgBaseX + 31 : svgBaseX + (48 - 31);
+const renderCatSvg = (
+  cat: CatEntity,
+  isWalking: boolean,
+  nowSec: number,
+  opacity = 1
+) => {
+  const svgBaseX = cat.x - CONTAINER_PADDING_X;
+  const backSvgX = cat.dir === 1 ? svgBaseX + 13 : svgBaseX + (48 - 13);
+  const frontSvgX = cat.dir === 1 ? svgBaseX + 31 : svgBaseX + (48 - 31);
 
   const backWaveY = getWaveOffsetY(backSvgX, nowSec);
   const frontWaveY = getWaveOffsetY(frontSvgX, nowSec);
-  // Keep paws riding cleanly on top of the curve without ever poking below it
   const midWaveY = Math.min(backWaveY, frontWaveY) - 0.5;
-  const slopeDeg = (Math.atan2(frontWaveY - backWaveY, 18) * 180) / Math.PI * 0.65;
+  const slopeDeg = ((Math.atan2(frontWaveY - backWaveY, 18) * 180) / Math.PI) * 0.65;
 
-  // 4-beat feline gait offsets; planted paws stick to the wave surface, lifted paws arc above
   const stride = (offset: number, localWaveDelta: number) => {
     if (!isWalking) return { x: 0, y: localWaveDelta, knee: 0 };
-    const p = s.phase + offset;
+    const p = cat.phase + offset;
     const swing = Math.sin(p);
     const lift = Math.max(0, -Math.cos(p));
     return {
@@ -113,19 +49,19 @@ export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
   const fr = stride(Math.PI, frontDelta);
   const bl = stride(Math.PI * 1.5, backDelta);
 
-  const bodyBob = isWalking ? Math.abs(Math.sin(s.phase)) * -1.0 : Math.sin(s.tailPhase * 0.6) * 0.3;
-  const headNod = isWalking ? Math.sin(s.phase * 2) * 0.65 : Math.sin(s.tailPhase * 0.5) * 0.45;
-  const tailWave1 = Math.sin(s.tailPhase) * 5.5;
-  const tailWave2 = Math.cos(s.tailPhase * 0.85) * 6.5;
+  const bodyBob = isWalking ? Math.abs(Math.sin(cat.phase)) * -1.0 : Math.sin(cat.tailPhase * 0.6) * 0.3;
+  const headNod = isWalking ? Math.sin(cat.phase * 2) * 0.65 : Math.sin(cat.tailPhase * 0.5) * 0.45;
+  const tailWave1 = Math.sin(cat.tailPhase) * 5.5;
+  const tailWave2 = Math.cos(cat.tailPhase * 0.85) * 6.5;
 
   return (
     <div
       style={{
         position: 'absolute',
         left: 0,
-        // Wave centerline is at y=7 inside the 14px divider; keep rounded paw caps strictly above the line
         bottom: '6.5px',
-        transform: `translate3d(${s.x}px, ${midWaveY}px, 0) scaleX(${s.dir}) rotate(${slopeDeg.toFixed(2)}deg)`,
+        opacity,
+        transform: `translate3d(${cat.x}px, ${midWaveY}px, 0) scaleX(${cat.dir}) rotate(${slopeDeg.toFixed(2)}deg)`,
         transformOrigin: '24px 27px',
         pointerEvents: 'none',
         willChange: 'transform',
@@ -133,7 +69,6 @@ export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
       aria-hidden="true"
     >
       <svg width="48" height="30" viewBox="0 0 48 30" fill="none">
-        {/* Sinuous organic tail */}
         <path
           d={`M 11 ${14 + bodyBob} C ${5} ${11 + bodyBob + tailWave1 * 0.4}, ${3} ${4 + tailWave2 * 0.5}, ${7 + tailWave1 * 0.45} ${2 + tailWave2 * 0.35}`}
           stroke="var(--accent)"
@@ -141,13 +76,11 @@ export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
           strokeLinecap="round"
         />
 
-        {/* Far legs */}
         <g opacity="0.65" stroke="var(--accent)" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
           <path d={`M 13 ${18 + bodyBob} Q ${11 + bl.x * 0.5 - bl.knee * 0.4} ${23 + bl.y * 0.4}, ${12 + bl.x} ${27.5 + bl.y}`} />
           <path d={`M 29 ${17 + bodyBob} Q ${30 + fl.x * 0.5 + fl.knee * 0.5} ${22 + fl.y * 0.4}, ${30 + fl.x} ${27.5 + fl.y}`} />
         </g>
 
-        {/* Organic supple torso */}
         <path
           d={`M 11 ${14.5 + bodyBob}
               C 13 ${10.5 + bodyBob}, 24 ${10.5 + bodyBob}, 31 ${12.5 + bodyBob}
@@ -157,13 +90,11 @@ export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
           fill="var(--accent)"
         />
 
-        {/* Near legs */}
         <g stroke="var(--accent)" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
           <path d={`M 14.5 ${18 + bodyBob} Q ${12.5 + br.x * 0.5 - br.knee * 0.4} ${23 + br.y * 0.4}, ${14 + br.x} ${27.5 + br.y}`} />
           <path d={`M 30.5 ${17 + bodyBob} Q ${32 + fr.x * 0.5 + fr.knee * 0.5} ${22 + fr.y * 0.4}, ${31.5 + fr.x} ${27.5 + fr.y}`} />
         </g>
 
-        {/* Organic head, curved ears, and subtle muzzle */}
         <g transform={`translate(0, ${bodyBob + headNod})`}>
           <path
             d="M 30 13.5
@@ -177,7 +108,7 @@ export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
                C 33.2 16.7, 30.4 15.5, 30 13.5 Z"
             fill="var(--accent)"
           />
-          {s.isBlinking ? (
+          {cat.isBlinking ? (
             <path d="M 38.2 11.5 Q 39.3 12.2, 40.3 11.5" stroke="var(--bg-primary)" strokeWidth="1.1" strokeLinecap="round" />
           ) : (
             <ellipse cx="39.3" cy="11.4" rx="0.9" ry="1.15" fill="var(--bg-primary)" />
@@ -185,5 +116,117 @@ export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
         </g>
       </svg>
     </div>
+  );
+};
+
+/**
+ * Two organic cats walking along the wavy divider to meet each other,
+ * pausing for a nose-to-nose greeting before strolling apart and repeating.
+ */
+export const WalkingCat: React.FC<WalkingCatProps> = ({ containerWidth }) => {
+  const rafRef = useRef<number | null>(null);
+  const stateRef = useRef({
+    cat1: { x: CONTAINER_PADDING_X + 24, dir: 1 as 1 | -1, phase: 0, tailPhase: 0, blinkTimer: 2.5, isBlinking: false },
+    cat2: { x: Math.max(CONTAINER_PADDING_X + 180, containerWidth - CONTAINER_PADDING_X - 72), dir: -1 as 1 | -1, phase: 1.8, tailPhase: 1.2, blinkTimer: 1.8, isBlinking: false },
+    mode: 'approach' as 'approach' | 'greet' | 'separate',
+    timer: 0,
+    lastTime: 0,
+  });
+
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const animate = (now: number) => {
+      const s = stateRef.current;
+      if (!s.lastTime) s.lastTime = now;
+      const dt = Math.min(0.05, (now - s.lastTime) / 1000);
+      s.lastTime = now;
+
+      const updateBlink = (c: CatEntity) => {
+        c.tailPhase += dt * 3.1;
+        c.blinkTimer -= dt;
+        if (c.blinkTimer <= 0) {
+          c.isBlinking = !c.isBlinking;
+          c.blinkTimer = c.isBlinking ? 0.14 : 2.2 + Math.random() * 3.0;
+        }
+      };
+      updateBlink(s.cat1);
+      updateBlink(s.cat2);
+
+      const minX = CONTAINER_PADDING_X + 8;
+      const maxX = Math.max(minX + 110, containerWidth - CONTAINER_PADDING_X - 52);
+
+      if (s.mode === 'approach') {
+        s.cat1.dir = 1;
+        s.cat2.dir = -1;
+        s.cat1.x += 34 * dt;
+        s.cat2.x -= 30 * dt;
+        s.cat1.phase += dt * 6.4;
+        s.cat2.phase += dt * 5.8;
+
+        // Meet nose-to-nose (~46px apart center-to-center)
+        if (s.cat2.x - s.cat1.x <= 46) {
+          s.mode = 'greet';
+          s.timer = 2.2;
+        }
+      } else if (s.mode === 'greet') {
+        s.timer -= dt;
+        if (s.timer <= 0) {
+          s.mode = 'separate';
+          s.cat1.dir = -1;
+          s.cat2.dir = 1;
+        }
+      } else {
+        s.cat1.dir = -1;
+        s.cat2.dir = 1;
+        s.cat1.x = Math.max(minX, s.cat1.x - 32 * dt);
+        s.cat2.x = Math.min(maxX, s.cat2.x + 32 * dt);
+        s.cat1.phase += dt * 6.0;
+        s.cat2.phase += dt * 6.0;
+
+        if (s.cat1.x <= minX + 4 && s.cat2.x >= maxX - 4) {
+          s.mode = 'approach';
+        }
+      }
+
+      setTick((t) => (t + 1) % 100000);
+      rafRef.current = requestAnimationFrame(animate);
+    };
+
+    rafRef.current = requestAnimationFrame(animate);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, [containerWidth]);
+
+  const s = stateRef.current;
+  const nowSec = performance.now() / 1000;
+  const isWalking = s.mode !== 'greet';
+  const meetMidX = (s.cat1.x + s.cat2.x) * 0.5 + 22;
+  const meetWaveY = getWaveOffsetY(meetMidX - CONTAINER_PADDING_X, nowSec);
+
+  return (
+    <>
+      {renderCatSvg(s.cat1, isWalking, nowSec, 1)}
+      {renderCatSvg(s.cat2, isWalking, nowSec, 0.85)}
+      {s.mode === 'greet' && (
+        <div
+          className="mono"
+          style={{
+            position: 'absolute',
+            left: 0,
+            bottom: '34px',
+            transform: `translate3d(${meetMidX - 4}px, ${meetWaveY - Math.abs(Math.sin(nowSec * 3)) * 3}px, 0)`,
+            fontSize: '10px',
+            color: 'var(--accent)',
+            pointerEvents: 'none',
+            opacity: 0.9,
+          }}
+          aria-hidden="true"
+        >
+          ♥
+        </div>
+      )}
+    </>
   );
 };

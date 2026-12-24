@@ -2,8 +2,9 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { WalkingCat } from './WalkingCat';
 import { HoppingBird } from './HoppingBird';
 import { SleepingFox } from './SleepingFox';
+import { SlidingSeal } from './SlidingSeal';
 
-export type DividerCreature = 'cat' | 'bird' | 'fox';
+export type DividerCreature = 'cat' | 'bird' | 'fox' | 'seal';
 
 interface WavyDividerProps {
   maxWidth?: string;
@@ -46,6 +47,7 @@ export const WavyDivider: React.FC<WavyDividerProps> = ({
       {creature === 'cat' && <WalkingCat containerWidth={width} />}
       {creature === 'bird' && <HoppingBird containerWidth={width} />}
       {creature === 'fox' && <SleepingFox containerWidth={width} />}
+      {creature === 'seal' && <SlidingSeal containerWidth={width} />}
       <svg
         width="100%"
         height="14"

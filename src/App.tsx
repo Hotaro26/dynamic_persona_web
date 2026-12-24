@@ -307,7 +307,7 @@ function App() {
             <Projects />
             <WavyDivider />
             <Experience />
-            <WavyDivider />
+            <WavyDivider creature="seal" />
             <Contact stickersEnabled={stickersEnabled} asciiMode={asciiMode} />
           </>
         ) : currentView === 'about' ? (
