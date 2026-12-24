@@ -305,3 +305,17 @@ button:hover {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+.cat-scroll-list {
+  scrollbar-width: thin;
+}
+.cat-scroll-list::-webkit-scrollbar {
+  width: 4px;
+}
+.cat-scroll-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cat-scroll-list::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.45);
+  border-radius: 2px;
+}

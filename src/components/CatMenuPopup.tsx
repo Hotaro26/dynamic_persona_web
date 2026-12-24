@@ -323,11 +323,26 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
                 borderBottom: `1px dashed ${theme.btnBorder}`,
                 paddingBottom: '6px',
                 fontWeight: 700,
+                flexShrink: 0,
               }}
             >
               ~* {theme.label} SCROLL *~
             </div>
 
+            <div
+              className="cat-scroll-list"
+              onPointerDown={(e) => e.stopPropagation()}
+              style={{
+                height: 'min(280px, 48vh)',
+                overflowY: 'auto',
+                overscrollBehavior: 'contain',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                paddingRight: '4px',
+                scrollbarColor: `${theme.border} transparent`,
+              }}
+            >
             <button
               onPointerDown={(e) => e.stopPropagation()}
               onClick={onToggleStickers}
@@ -663,6 +678,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
                 [{flavourSetting.toUpperCase()}]
               </span>
             </button>
+            </div>
 
             <button
               onPointerDown={(e) => e.stopPropagation()}
