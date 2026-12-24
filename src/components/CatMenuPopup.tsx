@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { SakuraFlavourSetting } from './SakuraBranches';
 import type { MeadowFlavourSetting } from './FooterMeadow';
+import type { AsciiAnimStyle } from './AsciiSticker';
 
 export type ScrollFlavourId = 'parchment' | 'bamboo' | 'sakura' | 'midnight' | 'crimson';
 export type ScrollFlavourSetting = 'random' | ScrollFlavourId;
@@ -109,6 +110,8 @@ interface CatMenuPopupProps {
   sakuraFlavourSetting: SakuraFlavourSetting;
   meadowEnabled: boolean;
   meadowFlavourSetting: MeadowFlavourSetting;
+  asciiAnimEnabled: boolean;
+  asciiAnimStyle: AsciiAnimStyle;
   onToggleStickers: () => void;
   onToggleAsciiMode: () => void;
   onTogglePets: () => void;
@@ -118,6 +121,8 @@ interface CatMenuPopupProps {
   onCycleSakuraFlavour: () => void;
   onToggleMeadow: () => void;
   onCycleMeadowFlavour: () => void;
+  onToggleAsciiAnim: () => void;
+  onCycleAsciiAnimStyle: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -161,6 +166,8 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   sakuraFlavourSetting,
   meadowEnabled,
   meadowFlavourSetting,
+  asciiAnimEnabled,
+  asciiAnimStyle,
   onToggleStickers,
   onToggleAsciiMode,
   onTogglePets,
@@ -170,6 +177,8 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   onCycleSakuraFlavour,
   onToggleMeadow,
   onCycleMeadowFlavour,
+  onToggleAsciiAnim,
+  onCycleAsciiAnimStyle,
   scrollRef,
 }) => {
   const internalRef = React.useRef<HTMLDivElement>(null);
@@ -354,6 +363,54 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
               <span>STYLE</span>
               <span style={{ color: theme.muted }}>
                 {asciiMode ? '[ ASCII ]' : '[ NORMAL ]'}
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onToggleAsciiAnim}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>ASCII_FX</span>
+              <span style={{ color: asciiAnimEnabled ? theme.onColor : theme.offColor }}>
+                {asciiAnimEnabled ? '[ ON ]' : '[ OFF ]'}
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onCycleAsciiAnimStyle}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>FX_STYLE</span>
+              <span style={{ color: theme.muted }}>
+                [{asciiAnimStyle.toUpperCase()}]
               </span>
             </button>
 

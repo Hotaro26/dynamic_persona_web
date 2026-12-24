@@ -12,6 +12,7 @@ import { CatMenuPopup } from './components/CatMenuPopup';
 import { WavyDivider } from './components/WavyDivider';
 import { RoamingButterflies } from './components/RoamingButterflies';
 import { StickmanFight } from './components/StickmanFight';
+import { ASCII_ANIM_STYLES, type AsciiAnimStyle } from './components/AsciiSticker';
 import {
   SakuraBranches,
   SAKURA_FLAVOUR_CYCLE,
@@ -108,6 +109,13 @@ function App() {
     }
     return 'snow';
   });
+  const [asciiAnimEnabled, setAsciiAnimEnabled] = useState(() => {
+    return localStorage.getItem('ascii-anim-enabled') !== 'false';
+  });
+  const [asciiAnimStyle, setAsciiAnimStyle] = useState<AsciiAnimStyle>(() => {
+    const saved = localStorage.getItem('ascii-anim-style') as AsciiAnimStyle | null;
+    return saved && ASCII_ANIM_STYLES.includes(saved) ? saved : 'crumble';
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -187,6 +195,21 @@ function App() {
     } else {
       setActiveMeadowFlavour(next);
     }
+  };
+
+  const toggleAsciiAnim = () => {
+    setAsciiAnimEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('ascii-anim-enabled', String(next));
+      return next;
+    });
+  };
+
+  const cycleAsciiAnimStyle = () => {
+    const idx = ASCII_ANIM_STYLES.indexOf(asciiAnimStyle);
+    const next = ASCII_ANIM_STYLES[(idx + 1) % ASCII_ANIM_STYLES.length];
+    setAsciiAnimStyle(next);
+    localStorage.setItem('ascii-anim-style', next);
   };
 
   useEffect(() => {
@@ -278,6 +301,8 @@ function App() {
         sakuraFlavourSetting={sakuraFlavourSetting}
         meadowEnabled={meadowEnabled}
         meadowFlavourSetting={meadowFlavourSetting}
+        asciiAnimEnabled={asciiAnimEnabled}
+        asciiAnimStyle={asciiAnimStyle}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
@@ -287,6 +312,8 @@ function App() {
         onCycleSakuraFlavour={cycleSakuraFlavour}
         onToggleMeadow={toggleMeadow}
         onCycleMeadowFlavour={cycleMeadowFlavour}
+        onToggleAsciiAnim={toggleAsciiAnim}
+        onCycleAsciiAnimStyle={cycleAsciiAnimStyle}
         scrollRef={scrollRef}
       />
       
