@@ -1,5 +1,18 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
+
+export type DialogAnimStyle = 'random' | 'paper' | 'shred' | 'smoke';
+export const DIALOG_ANIM_STYLES: DialogAnimStyle[] = ['random', 'paper', 'shred', 'smoke'];
+const CONCRETE_DIALOG_STYLES: Exclude<DialogAnimStyle, 'random'>[] = ['paper', 'shred', 'smoke'];
+
+function getDialogAnimStyle(): Exclude<DialogAnimStyle, 'random'> {
+  if (typeof window === 'undefined') return 'paper';
+  const saved = (localStorage.getItem('dialog-anim-style') as DialogAnimStyle | null) || 'random';
+  if (saved === 'random' || !CONCRETE_DIALOG_STYLES.includes(saved as any)) {
+    return CONCRETE_DIALOG_STYLES[Math.floor(Math.random() * CONCRETE_DIALOG_STYLES.length)];
+  }
+  return saved as Exclude<DialogAnimStyle, 'random'>;
+}
 
 interface TuiDialogProps {
   asciiMode: boolean;
@@ -15,8 +28,9 @@ interface TuiDialogProps {
 }
 
 /**
- * Renders character dialogue as a TUI terminal box in ASCII mode,
- * or as a rounded speech bubble in image mode.
+ * Renders character dialogue as a minimal ASCII box in ASCII mode
+ * or a rounded speech bubble in image mode, with paper-crumple,
+ * shredding, or smoke entrance/exit animations.
  */
 export const TuiDialog: React.FC<TuiDialogProps> = ({
   asciiMode,
@@ -25,18 +39,49 @@ export const TuiDialog: React.FC<TuiDialogProps> = ({
   style,
   bubbleStyle,
   children,
-  initial,
-  animate,
-  exit,
   transition,
 }) => {
+  const animStyle = useMemo(() => getDialogAnimStyle(), []);
+
+  const motionVariants = useMemo(() => {
+    if (animStyle === 'paper') {
+      return {
+        initial: { opacity: 0, scale: 0.45, rotate: -7, skewX: 10 },
+        animate: { opacity: 1, scale: 1, rotate: 0, skewX: 0 },
+        exit: { opacity: 0, scale: 0.32, rotate: 14, skewX: -16, y: 12 },
+        transition: transition ?? { type: 'spring', stiffness: 260, damping: 20 },
+      };
+    }
+    if (animStyle === 'shred') {
+      return {
+        initial: { opacity: 0, clipPath: 'inset(0 0 100% 0)', y: -10 },
+        animate: { opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 },
+        exit: {
+          opacity: 0,
+          clipPath: 'polygon(0% 0%, 15% 40%, 30% 10%, 48% 55%, 65% 15%, 82% 60%, 100% 20%, 100% 100%, 0% 100%)',
+          y: 42,
+          scaleY: 1.12,
+          skewX: 4,
+        },
+        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
+      };
+    }
+    // smoke
+    return {
+      initial: { opacity: 0, scale: 0.9, y: 14, filter: 'blur(8px)' },
+      animate: { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' },
+      exit: { opacity: 0, scale: 1.08, y: -24, filter: 'blur(12px)' },
+      transition: { duration: 0.48, ease: 'easeOut' as const },
+    };
+  }, [animStyle, transition]);
+
   if (!asciiMode) {
     return (
       <motion.div
-        initial={initial}
-        animate={animate}
-        exit={exit}
-        transition={transition}
+        initial={motionVariants.initial}
+        animate={motionVariants.animate}
+        exit={motionVariants.exit}
+        transition={motionVariants.transition}
         className={`pixel-font ${className}`}
         style={{
           ...bubbleStyle,
@@ -52,10 +97,10 @@ export const TuiDialog: React.FC<TuiDialogProps> = ({
 
   return (
     <motion.div
-      initial={initial}
-      animate={animate}
-      exit={exit}
-      transition={transition}
+      initial={motionVariants.initial}
+      animate={motionVariants.animate}
+      exit={motionVariants.exit}
+      transition={motionVariants.transition}
       className={`mono tui-dialog ${className}`}
       style={{
         ...bubbleStyle,

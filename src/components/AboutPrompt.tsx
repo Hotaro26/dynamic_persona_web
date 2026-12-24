@@ -32,13 +32,15 @@ export const AboutPrompt: React.FC<AboutPromptProps> = ({ onExplore, stickersEna
     }
 
     const handleScroll = () => {
-      const threshold = 350; // Trigger when within 350px of bottom
       const totalHeight = document.documentElement.scrollHeight;
       const visibleHeight = window.innerHeight;
       const scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+      const distFromBottom = totalHeight - (scrollPos + visibleHeight);
 
-      const isNearBottom = totalHeight - (scrollPos + visibleHeight) < threshold;
-      setIsVisible(isNearBottom);
+      setIsVisible((prev) => {
+        if (prev) return distFromBottom < 420;
+        return distFromBottom < 340;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { SakuraFlavourSetting } from './SakuraBranches';
 import type { MeadowFlavourSetting } from './FooterMeadow';
 import type { AsciiAnimStyle } from './AsciiSticker';
+import type { DialogAnimStyle } from './TuiDialog';
 
 export type ScrollFlavourId = 'parchment' | 'bamboo' | 'sakura' | 'midnight' | 'crimson';
 export type ScrollFlavourSetting = 'random' | ScrollFlavourId;
@@ -112,6 +113,7 @@ interface CatMenuPopupProps {
   meadowFlavourSetting: MeadowFlavourSetting;
   asciiAnimEnabled: boolean;
   asciiAnimStyle: AsciiAnimStyle;
+  dialogAnimStyle: DialogAnimStyle;
   onToggleStickers: () => void;
   onToggleAsciiMode: () => void;
   onTogglePets: () => void;
@@ -123,6 +125,7 @@ interface CatMenuPopupProps {
   onCycleMeadowFlavour: () => void;
   onToggleAsciiAnim: () => void;
   onCycleAsciiAnimStyle: () => void;
+  onCycleDialogAnimStyle: () => void;
   scrollRef?: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -168,6 +171,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   meadowFlavourSetting,
   asciiAnimEnabled,
   asciiAnimStyle,
+  dialogAnimStyle,
   onToggleStickers,
   onToggleAsciiMode,
   onTogglePets,
@@ -179,6 +183,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
   onCycleMeadowFlavour,
   onToggleAsciiAnim,
   onCycleAsciiAnimStyle,
+  onCycleDialogAnimStyle,
   scrollRef,
 }) => {
   const internalRef = React.useRef<HTMLDivElement>(null);
@@ -411,6 +416,30 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
               <span>FX_STYLE</span>
               <span style={{ color: theme.muted }}>
                 [{asciiAnimStyle.toUpperCase()}]
+              </span>
+            </button>
+
+            <button
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={onCycleDialogAnimStyle}
+              className="mono cursor-target"
+              style={{
+                width: '100%',
+                padding: '7px 10px',
+                background: theme.btnBg,
+                border: `1px solid ${theme.btnBorder}`,
+                color: theme.text,
+                fontSize: '11px',
+                fontWeight: 600,
+                cursor: 'pointer',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
+              <span>DIALOG_FX</span>
+              <span style={{ color: theme.muted }}>
+                [{dialogAnimStyle.toUpperCase()}]
               </span>
             </button>
 

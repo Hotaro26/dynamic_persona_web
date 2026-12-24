@@ -38,7 +38,7 @@ const CONCRETE_STYLES: Exclude<AsciiAnimStyle, 'random'>[] = ['crumble', 'matrix
 function getActiveAnimConfig(): { enabled: boolean; style: Exclude<AsciiAnimStyle, 'random'> } {
   if (typeof window === 'undefined') return { enabled: true, style: 'crumble' };
   const enabled = localStorage.getItem('ascii-anim-enabled') !== 'false';
-  const saved = localStorage.getItem('ascii-anim-style') as AsciiAnimStyle | null;
+  const saved = (localStorage.getItem('ascii-anim-style') as AsciiAnimStyle | null) || 'random';
   if (saved === 'random') {
     return {
       enabled,
@@ -96,6 +96,8 @@ export const AsciiSticker: React.FC<AsciiStickerProps> = ({
       } else {
         safeToRemove?.();
       }
+    } else {
+      setPhase((prev) => (prev === 'exiting' ? 'entering' : prev));
     }
   }, [isPresent, safeToRemove]);
 

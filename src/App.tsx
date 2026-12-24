@@ -13,6 +13,7 @@ import { WavyDivider } from './components/WavyDivider';
 import { RoamingButterflies } from './components/RoamingButterflies';
 import { StickmanFight } from './components/StickmanFight';
 import { ASCII_ANIM_STYLES, type AsciiAnimStyle } from './components/AsciiSticker';
+import { DIALOG_ANIM_STYLES, type DialogAnimStyle } from './components/TuiDialog';
 import {
   SakuraBranches,
   SAKURA_FLAVOUR_CYCLE,
@@ -114,7 +115,11 @@ function App() {
   });
   const [asciiAnimStyle, setAsciiAnimStyle] = useState<AsciiAnimStyle>(() => {
     const saved = localStorage.getItem('ascii-anim-style') as AsciiAnimStyle | null;
-    return saved && ASCII_ANIM_STYLES.includes(saved) ? saved : 'crumble';
+    return saved && ASCII_ANIM_STYLES.includes(saved) ? saved : 'random';
+  });
+  const [dialogAnimStyle, setDialogAnimStyle] = useState<DialogAnimStyle>(() => {
+    const saved = localStorage.getItem('dialog-anim-style') as DialogAnimStyle | null;
+    return saved && DIALOG_ANIM_STYLES.includes(saved) ? saved : 'random';
   });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
@@ -212,6 +217,13 @@ function App() {
     localStorage.setItem('ascii-anim-style', next);
   };
 
+  const cycleDialogAnimStyle = () => {
+    const idx = DIALOG_ANIM_STYLES.indexOf(dialogAnimStyle);
+    const next = DIALOG_ANIM_STYLES[(idx + 1) % DIALOG_ANIM_STYLES.length];
+    setDialogAnimStyle(next);
+    localStorage.setItem('dialog-anim-style', next);
+  };
+
   useEffect(() => {
     preloadLastFmTrack();
 
@@ -238,7 +250,29 @@ function App() {
       </AnimatePresence>
 
       {!isLoading && (
-        <div style={{ background: 'var(--bg-primary)', minHeight: '100vh', transition: 'background-color 0.3s ease', position: 'relative' }}>
+        <motion.div
+          key="main-app"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          style={{ background: 'var(--bg-primary)', minHeight: '100vh', transition: 'background-color 0.3s ease', position: 'relative' }}
+        >
+          {/* Opening scanline reveal sweep */}
+          <motion.div
+            initial={{ top: '0%', opacity: 0.85 }}
+            animate={{ top: '100%', opacity: 0 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'fixed',
+              left: 0,
+              right: 0,
+              height: '2px',
+              background: 'linear-gradient(90deg, transparent, var(--accent), transparent)',
+              boxShadow: '0 0 18px var(--accent)',
+              zIndex: 9998,
+              pointerEvents: 'none',
+            }}
+          />
       {terminalEnabled && (
         <div style={{ 
           position: 'fixed', 
@@ -303,6 +337,7 @@ function App() {
         meadowFlavourSetting={meadowFlavourSetting}
         asciiAnimEnabled={asciiAnimEnabled}
         asciiAnimStyle={asciiAnimStyle}
+        dialogAnimStyle={dialogAnimStyle}
         onToggleStickers={() => setStickersEnabled((prev) => !prev)}
         onToggleAsciiMode={toggleAsciiMode}
         onTogglePets={togglePets}
@@ -314,10 +349,15 @@ function App() {
         onCycleMeadowFlavour={cycleMeadowFlavour}
         onToggleAsciiAnim={toggleAsciiAnim}
         onCycleAsciiAnimStyle={cycleAsciiAnimStyle}
+        onCycleDialogAnimStyle={cycleDialogAnimStyle}
         scrollRef={scrollRef}
       />
       
-      <header style={{ 
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        style={{ 
         height: 'auto',
         minHeight: '80px',
         borderBottom: '1px solid var(--border-strong)', 
@@ -465,7 +505,7 @@ function App() {
             </motion.button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <main ref={mainRef} style={{ position: 'relative', zIndex: 1 }}>
         {sakuraEnabled && <SakuraBranches flavour={activeSakuraFlavour} />}
@@ -531,7 +571,7 @@ function App() {
           </motion.p>
         </div>
       </footer>
-    </div>
+    </motion.div>
       )}
     </>
   );
