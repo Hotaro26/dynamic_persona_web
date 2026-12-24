@@ -175,8 +175,8 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
     const minY = 96;
     const maxY = Math.max(minY, vh - scrollH - 24);
 
-    const randX = Math.round(minX + Math.random() * (maxX - minX));
-    const randY = Math.round(minY + Math.random() * (maxY - minY));
+    const randX = Math.round(window.scrollX + minX + Math.random() * (maxX - minX));
+    const randY = Math.round(window.scrollY + minY + Math.random() * (maxY - minY));
     setPos({ left: `${randX}px`, top: `${randY}px` });
 
     const handlePointerDown = (e: MouseEvent) => {
@@ -227,7 +227,7 @@ export const CatMenuPopup: React.FC<CatMenuPopupProps> = ({
           exit={{ opacity: 0, scaleY: 0.15 }}
           transition={{ type: 'spring', stiffness: 260, damping: 24 }}
           style={{
-            position: 'fixed',
+            position: 'absolute',
             left: pos.left,
             top: pos.top,
             width: '268px',

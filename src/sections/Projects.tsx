@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, X } from 'lucide-react';
 import PixelCard from '../components/PixelCard';
 import DecryptedText from '../components/DecryptedText';
 import { PeekCat } from '../components/PeekCat';
+import { FireDino } from '../components/FireDino';
 
 const PROJECTS = [
   {
@@ -62,6 +63,22 @@ export const Projects = ({ petsEnabled = true }: { petsEnabled?: boolean }) => {
     index: 1,
     offset: 72,
   });
+  const [burnedIndex, setBurnedIndex] = useState<number | null>(null);
+  const [healingIndex, setHealingIndex] = useState<number | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const handleBurnCard = useCallback((idx: number | null) => {
+    setHealingIndex(null);
+    setBurnedIndex(idx);
+  }, []);
+
+  const handleHealCard = useCallback((idx: number | null) => {
+    setBurnedIndex(null);
+    setHealingIndex(idx);
+    setTimeout(() => {
+      setHealingIndex((cur) => (cur === idx ? null : cur));
+    }, 2400);
+  }, []);
 
   useEffect(() => {
     let showTimer: ReturnType<typeof setTimeout>;
@@ -96,7 +113,15 @@ export const Projects = ({ petsEnabled = true }: { petsEnabled?: boolean }) => {
   }, [selected]);
 
   return (
-    <section className="technical-grid" style={{ paddingBottom: '64px' }}>
+    <section ref={gridRef} className="technical-grid" style={{ paddingBottom: '64px', position: 'relative' }}>
+      {petsEnabled && (
+        <FireDino
+          gridRef={gridRef}
+          projectCount={PROJECTS.length}
+          onBurnCard={handleBurnCard}
+          onHealCard={handleHealCard}
+        />
+      )}
       <div style={{ gridColumn: '1 / span 12', margin: '32px 0' }}>
         <h2 className="mono" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>[ 02: PINNED_REPOSITORIES ]</h2>
       </div>
@@ -108,18 +133,69 @@ export const Projects = ({ petsEnabled = true }: { petsEnabled?: boolean }) => {
         else if (index === 3) borderRadius = '4px 4px 4px 24px';
         else if (index === 5) borderRadius = '4px 4px 24px 4px';
 
+        const isBurned = burnedIndex === index;
+        const isHealing = healingIndex === index;
+
         return (
-          <div key={project.id} className="grid-span-4 tablet-span-12" style={{ position: 'relative', zIndex: peekState.index === index ? 5 : 1 }}>
+          <div
+            key={project.id}
+            data-project-card="true"
+            className="grid-span-4 tablet-span-12"
+            style={{ position: 'relative', zIndex: peekState.index === index ? 5 : 1 }}
+          >
             <PeekCat visible={petsEnabled && peekState.index === index} offsetPercent={peekState.offset} />
-            <PixelCard variant="pink" speed={20} gap={6} noFocus={false} style={{ borderRadius, position: 'relative', zIndex: 1, background: 'var(--bg-primary)' }}>
+            <PixelCard
+              variant="pink"
+              speed={20}
+              gap={6}
+              noFocus={false}
+              style={{
+                borderRadius,
+                position: 'relative',
+                zIndex: 1,
+                background: 'var(--bg-primary)',
+                borderColor: isBurned
+                  ? '#ff6b35'
+                  : isHealing
+                    ? '#69db7c'
+                    : undefined,
+                boxShadow: isBurned
+                  ? 'inset 0 0 28px rgba(255, 107, 53, 0.32), 0 0 18px rgba(255, 107, 53, 0.25)'
+                  : isHealing
+                    ? 'inset 0 0 20px rgba(105, 219, 124, 0.18)'
+                    : undefined,
+                transition: 'border-color 0.8s ease, box-shadow 1.2s ease',
+              }}
+            >
             <motion.div
-              style={{ padding: '24px', cursor: 'pointer', height: '100%' }}
+              style={{ padding: '24px', cursor: 'pointer', height: '100%', position: 'relative' }}
               onClick={() => setSelected(project.id)}
               whileHover={{ 
                 y: -4, 
                 background: 'rgba(255, 255, 255, 0.05)',
               }}
             >
+              {/* Charred soot / healing shimmer overlay */}
+              <AnimatePresence>
+                {(isBurned || isHealing) && (
+                  <motion.div
+                    key={isBurned ? 'burn' : 'heal'}
+                    initial={{ opacity: isBurned ? 0 : 0.45 }}
+                    animate={{ opacity: isBurned ? 0.55 : 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: isBurned ? 0.5 : 2.2, ease: 'easeOut' }}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 'inherit',
+                      pointerEvents: 'none',
+                      background: isBurned
+                        ? 'radial-gradient(circle at 30% 45%, rgba(255, 107, 53, 0.28), rgba(20, 8, 4, 0.72) 70%)'
+                        : 'radial-gradient(circle at 50% 50%, rgba(105, 219, 124, 0.22), transparent 75%)',
+                    }}
+                  />
+                )}
+              </AnimatePresence>
               <div className="mono" style={{ fontSize: '10px', color: 'var(--text-muted)', marginBottom: '8px' }}>
                 ID_{project.id.toUpperCase()}
               </div>
