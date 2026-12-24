@@ -10,6 +10,8 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { Archive, Cat, User, Menu, X } from 'lucide-react';
 import { CatMenuPopup } from './components/CatMenuPopup';
 import { WavyDivider } from './components/WavyDivider';
+import { RoamingButterflies } from './components/RoamingButterflies';
+import { useRef } from 'react';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
 import { Projects } from './sections/Projects';
@@ -43,17 +45,30 @@ function App() {
   const [asciiMode, setAsciiMode] = useState(() => {
     return localStorage.getItem('ascii-stickers') !== 'false';
   });
+  const [petsEnabled, setPetsEnabled] = useState(() => {
+    return localStorage.getItem('animated-pets') !== 'false';
+  });
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [isCatMenuOpen, setIsCatMenuOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSupportPillOpen, setIsSupportPillOpen] = useState(false);
   const [isLastFmPillOpen, setIsLastFmPillOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const toggleAsciiMode = () => {
     setAsciiMode((prev) => {
       const next = !prev;
       localStorage.setItem('ascii-stickers', String(next));
+      return next;
+    });
+  };
+
+  const togglePets = () => {
+    setPetsEnabled((prev) => {
+      const next = !prev;
+      localStorage.setItem('animated-pets', String(next));
       return next;
     });
   };
@@ -135,6 +150,17 @@ function App() {
         }} 
         onCancel={() => setIsConfirmModalOpen(false)} 
       />
+      <CatMenuPopup
+        isOpen={isCatMenuOpen}
+        onClose={() => setIsCatMenuOpen(false)}
+        stickersEnabled={stickersEnabled}
+        asciiMode={asciiMode}
+        petsEnabled={petsEnabled}
+        onToggleStickers={() => setStickersEnabled((prev) => !prev)}
+        onToggleAsciiMode={toggleAsciiMode}
+        onTogglePets={togglePets}
+        scrollRef={scrollRef}
+      />
       
       <header style={{ 
         height: 'auto',
@@ -191,36 +217,25 @@ function App() {
             <AccentPicker />
             <ThemeToggle />
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ position: 'relative' }}>
-                <motion.button 
-                  onClick={() => setIsCatMenuOpen((prev) => !prev)}
-                  whileHover={{ scale: 1.1, color: 'var(--accent)' }}
-                  className="cursor-target"
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: isCatMenuOpen ? 'var(--accent)' : (stickersEnabled ? 'var(--text-primary)' : 'var(--text-muted)'),
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    transition: 'color 0.2s ease',
-                    padding: '8px'
-                  }}
-                  title="Sticker Controls"
-                >
-                  <Cat size={20} />
-                </motion.button>
-
-                <CatMenuPopup
-                  isOpen={isCatMenuOpen}
-                  onClose={() => setIsCatMenuOpen(false)}
-                  stickersEnabled={stickersEnabled}
-                  asciiMode={asciiMode}
-                  onToggleStickers={() => setStickersEnabled((prev) => !prev)}
-                  onToggleAsciiMode={toggleAsciiMode}
-                />
-              </div>
+              <motion.button 
+                onClick={() => setIsCatMenuOpen((prev) => !prev)}
+                whileHover={{ scale: 1.1, color: 'var(--accent)' }}
+                className="cursor-target"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: isCatMenuOpen ? 'var(--accent)' : (stickersEnabled ? 'var(--text-primary)' : 'var(--text-muted)'),
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  transition: 'color 0.2s ease',
+                  padding: '8px'
+                }}
+                title="Sticker Controls"
+              >
+                <Cat size={20} />
+              </motion.button>
 
               <motion.button 
                 onClick={() => {
@@ -297,18 +312,19 @@ function App() {
         </div>
       </header>
 
-      <main style={{ position: 'relative', zIndex: 1 }}>
+      <main ref={mainRef} style={{ position: 'relative', zIndex: 1 }}>
+        {petsEnabled && <RoamingButterflies containerRef={mainRef} isScrollOpen={isCatMenuOpen} scrollRef={scrollRef} />}
         {currentView === 'home' ? (
           <>
             <Hero />
-            <WavyDivider creature="cat" />
+            <WavyDivider creature={petsEnabled ? 'cat' : undefined} />
             <Skills />
-            <WavyDivider creature="bird" />
-            <Projects />
+            <WavyDivider creature={petsEnabled ? 'bird' : undefined} />
+            <Projects petsEnabled={petsEnabled} />
             <WavyDivider />
             <Experience />
-            <WavyDivider creature="seal" />
-            <Contact stickersEnabled={stickersEnabled} asciiMode={asciiMode} />
+            <WavyDivider creature={petsEnabled ? 'seal' : undefined} />
+            <Contact stickersEnabled={stickersEnabled} asciiMode={asciiMode} petsEnabled={petsEnabled} />
           </>
         ) : currentView === 'about' ? (
           <div style={{ paddingTop: '64px', minHeight: '60vh' }}>
@@ -335,7 +351,7 @@ function App() {
         )}
       </main>
 
-      <WavyDivider creature="fox" />
+      <WavyDivider creature={petsEnabled ? 'fox' : undefined} />
       <footer style={{ marginTop: '16px' }}>
         <div style={{ 
           maxWidth: 'var(--container-max)', 

@@ -23,7 +23,7 @@ const THOUGHTS = [
   "If you click that Pinterest link, you might find some hidden gems!"
 ];
 
-export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickersEnabled?: boolean; asciiMode?: boolean }) => {
+export const Contact = ({ stickersEnabled = true, asciiMode = true, petsEnabled = true }: { stickersEnabled?: boolean; asciiMode?: boolean; petsEnabled?: boolean }) => {
   const [showExtraLinks, setShowExtraLinks] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [currentThoughtIndex, setCurrentThoughtIndex] = useState(0);
@@ -151,7 +151,7 @@ export const Contact = ({ stickersEnabled = true, asciiMode = true }: { stickers
               </p>
               
               <div ref={pillsRef} style={{ position: 'relative', width: '100%' }}>
-                <ContactButterfly containerRef={pillsRef} />
+                {petsEnabled && <ContactButterfly containerRef={pillsRef} />}
                 <motion.div layout style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
                 <motion.a 
                   layout

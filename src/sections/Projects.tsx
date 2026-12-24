@@ -56,7 +56,7 @@ const PROJECTS = [
   }
 ];
 
-export const Projects = () => {
+export const Projects = ({ petsEnabled = true }: { petsEnabled?: boolean }) => {
   const [selected, setSelected] = useState<string | null>(null);
   const [peekState, setPeekState] = useState<{ index: number | null; offset: number }>({
     index: 1,
@@ -110,7 +110,7 @@ export const Projects = () => {
 
         return (
           <div key={project.id} className="grid-span-4 tablet-span-12" style={{ position: 'relative', zIndex: peekState.index === index ? 5 : 1 }}>
-            <PeekCat visible={peekState.index === index} offsetPercent={peekState.offset} />
+            <PeekCat visible={petsEnabled && peekState.index === index} offsetPercent={peekState.offset} />
             <PixelCard variant="pink" speed={20} gap={6} noFocus={false} style={{ borderRadius, position: 'relative', zIndex: 1, background: 'var(--bg-primary)' }}>
             <motion.div
               style={{ padding: '24px', cursor: 'pointer', height: '100%' }}
